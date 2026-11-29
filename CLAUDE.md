@@ -103,6 +103,7 @@ title이 없으면 캡션도 번호도 안 붙고 그냥 `<img>`로 나간다. �
 |---|---|
 | 이 저장소의 content 파일 | k8s-small-cluster-cost-optimization, k8s-large-cluster-cost-optimization, cc-deck, gateway-api-poc, gateway-api-poc-v1.4, aiops-agent-benchmark, agentic-ai-gateway, vagrant-after-hcp-shutdown, vagrant-box-migration |
 | 연구 프로젝트의 `_PUBLISHING/blog/` | agents-md-migration, agents-md-native, mcp-stateless-migration, cni-standing-cost, agentgateway-mcp-enforcement, a2a-when-to-use, agent-router-mcp-gateway, mcp-server-benchmark, aiops-open-weight-benchmark |
+| 표준 아키텍처 작업 폴더의 `<장>/_PUBLISHING/blog/` | 2027-k8s-stnd-arch-backbrief, 2027-ai-stnd-arch-backbrief |
 
 이 중 gateway-api-poc와 agentic-ai-gateway는 매체 기고에서 파생한 글이다.
 

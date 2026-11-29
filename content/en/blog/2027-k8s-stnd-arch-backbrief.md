@@ -8,6 +8,10 @@ description: "A background briefing on the 2027 Kubernetes Standard Architecture
 summary: "How the Kubernetes chapter changed once the Gateway API implementation, deferred until Ingress NGINX reached end of support, was finally chosen and cells for AI workloads were added. It also covers why Vault and Terraform stayed and which candidates did not make it onto the poster."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/2027-k8s-stnd-arch-backbrief.jpg"
+    alt: "2027 Kubernetes Standard Architecture Background Briefing"
+    hidden: true
 ---
 
 [![2027 Kubernetes Standard Architecture poster](/images/2027-k8s-stnd-arch-thumbnail.en.png "2027 Kubernetes Standard Architecture")](https://github.com/sysnet4admin/_Book_k8sInfra/blob/main/docs/k8s-stnd-arch/2027/k8s/2027-k8s-stnd-arch.en.pdf)

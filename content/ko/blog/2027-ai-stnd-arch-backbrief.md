@@ -8,6 +8,10 @@ description: "올해 처음 그린 2027년 AI 표준 아키텍처의 백브리�
 summary: "에이전트와 추론 도구들의 1.0 버전이 연달아 나온 1년을 바탕으로 AI 장을 따로 그렸습니다. 관리형 쿠버네티스의 지원과 운영 사례를 가장 무겁게 본 선정 기준, 격전지인 게이트웨이와 에이전트 실행 환경 그리고 그림에서 뺀 것들을 설명합니다."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/2027-ai-stnd-arch-backbrief.jpg"
+    alt: "2027년 AI 표준 아키텍처 백브리핑"
+    hidden: true
 ---
 
 [![2027년 AI 표준 아키텍처 포스터](/images/2027-ai-stnd-arch-thumbnail.png "2027년 AI 표준 아키텍처")](https://github.com/sysnet4admin/_Book_k8sInfra/blob/main/docs/k8s-stnd-arch/2027/ai/2027-ai-stnd-arch.ko.pdf)

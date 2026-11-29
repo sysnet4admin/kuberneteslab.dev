@@ -8,6 +8,10 @@ description: "2027년 쿠버네티스 표준 아키텍처에서 어떤 후보를
 summary: "Ingress NGINX의 지원 종료로 미뤄 두었던 Gateway API 구현체를 정하고 AI 워크로드를 위한 칸을 더하면서 쿠버네티스 장이 어떻게 바뀌었는지, 볼트와 테라폼을 그대로 둔 이유 그리고 넣지 않은 후보까지 정리했습니다."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/2027-k8s-stnd-arch-backbrief.jpg"
+    alt: "2027년 쿠버네티스 표준 아키텍처 백브리핑"
+    hidden: true
 ---
 
 [![2027년 쿠버네티스 표준 아키텍처 포스터](/images/2027-k8s-stnd-arch-thumbnail.png "2027년 쿠버네티스 표준 아키텍처")](https://github.com/sysnet4admin/_Book_k8sInfra/blob/main/docs/k8s-stnd-arch/2027/k8s/2027-k8s-stnd-arch.ko.pdf)

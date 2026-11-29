@@ -8,6 +8,10 @@ description: "A background briefing on the 2027 AI Standard Architecture, drawn 
 summary: "Agent and inference tools shipped their 1.0 releases one after another over the past year, so the AI chapter now has a poster of its own. This post explains the selection criteria, which weighed managed Kubernetes support and production case studies most heavily, the two battlegrounds of gateways and agent execution environments, and what was taken off the poster."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/2027-ai-stnd-arch-backbrief.jpg"
+    alt: "2027 AI Standard Architecture Background Briefing"
+    hidden: true
 ---
 
 [![2027 AI Standard Architecture poster](/images/2027-ai-stnd-arch-thumbnail.en.png "2027 AI Standard Architecture")](https://github.com/sysnet4admin/_Book_k8sInfra/blob/main/docs/k8s-stnd-arch/2027/ai/2027-ai-stnd-arch.en.pdf)

@@ -13,12 +13,13 @@ build:
 <img src="/images/profile.jpg" alt="조훈 (Hoon Jo)" class="profile-photo">
 </div>
 <div class="profile-bio">
-<p>CNCF 앰버서더(Ambassador), 에이전틱 AI 재단(AAIF, Agentic AI Foundation) 앰버서더 그리고 쿠버스트로넛(Kubestronaut)입니다. 쿠버네티스(Kubernetes), 클라우드 네이티브(Cloud Native) 그리고 에이전틱 AI를 현장에 적용하고 가르치는 일을 하는데 그 과정에서 참고할 자료가 없는 질문이 생기면 직접 측정해서 답을 찾습니다. 그동안은 쿠버네티스를 중심으로 CNI(Container Network Interface)가 평소에 자원을 얼마나 사용하는지, Gateway API 구현체끼리 어떤 차이가 있는지 그리고 AI 에이전트가 클러스터 장애를 얼마나 잘 다루는지 같은 질문을 다뤘습니다. 최근에는 MCP(Model Context Protocol) 서버 앞에 게이트웨이를 두거나 A2A(Agent2Agent)로 에이전트끼리 연결했을 때 무엇이 달라지는지도 확인하기 시작했습니다. 이와 별개로 기술서 5권을 썼고 KubeCon + CloudNativeCon의 Europe, North America, China, India 그리고 Japan 행사에서 발표했으며 2023년부터는 같은 행사들의 프로그램 위원회 위원으로도 참여하고 있습니다. KubernetesLab은 앞에서 이야기한 측정 결과와 현장에서 얻은 경험을 정리해 두는 공간입니다.</p>
+<p>CNCF 앰버서더(Ambassador), 에이전틱 AI 재단(AAIF, Agentic AI Foundation) 앰버서더 그리고 쿠버스트로넛(Kubestronaut)입니다. 쿠버네티스(Kubernetes), 클라우드 네이티브(Cloud Native) 그리고 에이전틱 AI를 현장에 적용하고 가르치는 일을 하는데 그 과정에서 참고할 자료가 없는 질문이 생기면 직접 측정해서 답을 찾습니다. 그동안은 쿠버네티스를 중심으로 CNI(Container Network Interface)가 평소에 자원을 얼마나 사용하는지, Gateway API 구현체끼리 어떤 차이가 있는지 그리고 AI 에이전트가 클러스터 장애를 얼마나 잘 다루는지 같은 질문을 다뤘습니다. 최근에는 MCP(Model Context Protocol) 서버 앞에 게이트웨이를 두거나 A2A(Agent2Agent)로 에이전트끼리 연결했을 때 무엇이 달라지는지도 확인하기 시작했습니다. 이와 별개로 기술서 6권을 집필했고 KubeCon + CloudNativeCon의 Europe, North America, China, India 그리고 Japan 행사에서 발표했으며 2023년부터는 같은 행사들의 프로그램 위원회 위원으로도 참여하고 있습니다. 국내에서는 IT 인프라 엔지니어 그룹과 <a href="https://agenticaikorea.org">Agentic AI Korea</a>의 운영진으로도 활동하고 있습니다. KubernetesLab은 앞에서 이야기한 측정 결과와 현장에서 얻은 경험을 정리해 두는 공간입니다.</p>
 </div>
 </div>
 
 ## 저서
 
+- [요즘 개발자를 위한 쿠버네티스/도커](https://product.kyobobook.co.kr/detail/S000221973541)
 - [AI 시대에 개발자가 알아야 할 인프라 구성 배포 with 클로드 코드](https://product.kyobobook.co.kr/detail/S000220220936)
 - [한 걸음 앞선 개발자가 지금 꼭 알아야 할 클로드 코드](https://product.kyobobook.co.kr/detail/S000217402731)
 - [컨테이너 인프라 환경 구축을 위한 쿠버네티스/도커](https://product.kyobobook.co.kr/detail/S000001834629)

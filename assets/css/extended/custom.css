@@ -305,15 +305,15 @@ html:lang(ko) body {
 .newsletter-done { margin: 0.3em 0 0; font-weight: 600; color: var(--primary); }
 
 /* 형광 밑줄 (shortcode hl): 글의 결론에 해당하는 핵심 구절에만(2026-12-03 저자 결정). 굵게와 함께 쓴다.
-   text-decoration 은 한글 글자 폭 끝(오른쪽 여백 포함)까지 그어져 오른쪽으로 치우쳐 보여서 배경 띠로 그리고 오른쪽 끝을 0.1em 줄인다.
+   text-decoration 은 한글 글자 폭(양옆 여백 포함) 끝까지 그어져 치우쳐 보여서 배경 띠로 그리고 왼쪽은 0.05em, 오른쪽은 0.1em 안쪽에서 시작하고 끝낸다.
    전체 칠하기와 글자 아래 절반 띠는 가독성이 떨어져 쓰지 않는다 */
 .post-content mark.hl {
     color: inherit;
     background-color: transparent;
     background-image: linear-gradient(rgba(230, 170, 0, 0.95), rgba(230, 170, 0, 0.95));
     background-repeat: no-repeat;
-    background-size: calc(100% - 0.1em) 3px;
-    background-position: 0 100%;
+    background-size: calc(100% - 0.15em) 3px;
+    background-position: 0.05em 100%;
     padding-bottom: 5px;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;

@@ -305,16 +305,21 @@ html:lang(ko) body {
 .newsletter-done { margin: 0.3em 0 0; font-weight: 600; color: var(--primary); }
 
 /* 형광 밑줄 (shortcode hl): 글의 결론에 해당하는 핵심 구절에만(2026-12-03 저자 결정). 굵게와 함께 쓴다.
-   text-decoration 은 한글 글자 폭(양옆 여백 포함) 끝까지 그어져 치우쳐 보여서 배경 띠로 그리고 왼쪽은 0.05em, 오른쪽은 0.1em 안쪽에서 시작하고 끝낸다.
+   밑줄은 구절 양쪽 끝보다 살짝(0.12em) 더 나가게 한다(글자 끝에 딱 걸리면 답답해 보인다는 저자 판정). 안쪽 여백만큼 바깥 여백을 음수로 빼서 글자 위치는 그대로 두고, 한글은 오른쪽 글자 여백이 더 커서 오른쪽 끝을 0.05em 줄인다.
    전체 칠하기와 글자 아래 절반 띠는 가독성이 떨어져 쓰지 않는다 */
 .post-content mark.hl {
     color: inherit;
     background-color: transparent;
     background-image: linear-gradient(rgba(230, 170, 0, 0.95), rgba(230, 170, 0, 0.95));
     background-repeat: no-repeat;
-    background-size: calc(100% - 0.15em) 3px;
-    background-position: 0.05em 100%;
-    padding-bottom: 5px;
+    background-size: calc(100% - 0.05em) 3px;
+    background-position: 0 100%;
+    padding: 0 0.12em 5px;
+    margin: 0 -0.12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+}
+/* 영문은 글자 오른쪽 여백이 작아 줄이지 않는다 */
+html[lang="en"] .post-content mark.hl {
+    background-size: 100% 3px;
 }

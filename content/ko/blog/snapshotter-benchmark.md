@@ -22,7 +22,7 @@ containerd에서 이렇게 레이어를 노드 디스크에 풀어서 저장하�
 
 ![containerd에서 스냅샷터가 하는 일과 이번에 비교한 후보 7종](/images/snapshotter-overview-ko.svg "containerd와 스냅샷터의 관계, 비교한 후보 7종")
 
-AI 이미지는 일반적인 이미지보다 훨씬 클 뿐 아니라 사용 방법도 다소 다릅니다. 레이어 1개가 수 GB에 이르고(vLLM의 한 레이어는 압축 5.97GB) 컨테이너가 시작할 때 CUDA 라이브러리 같은 큰 파일과 torch 패키지 같은 많은 작은 파일을 읽습니다. 그렇다면 이런 이미지에는 overlayfs 외에 다른 좋은 선택지가 있지 않을까요? 저도 이 부분이 궁금해서 이번 측정을 시작하게 되었습니다. 레이어를 저장하는 형태가 다르면 언팩 시간, 디스크 사용량, 메모리 사용량 그리고 파일을 읽는 속도도 달라질 텐데, 큰 이미지에서 얼마나 차이가 생기는지는 직접 확인해 봐야 알 수 있었습니다. 범위는 containerd를 직접 사용하는 환경 그리고 새로 설치하면 containerd 이미지 저장소를 기본으로 사용하는 도커(Docker) 엔진 29 이상입니다. 반면 CRI-O와 Podman은 containers/storage라는 별도의 저장 계층을 사용하기 때문에 이번 범위에 넣지 않았습니다.
+AI 이미지는 일반적인 이미지보다 훨씬 클 뿐 아니라 사용 방법도 다소 다릅니다. 레이어 1개가 수 GB에 이르고(vLLM의 한 레이어는 압축 5.97GB) 컨테이너가 시작할 때 CUDA 라이브러리 같은 큰 파일과 torch 패키지 같은 많은 작은 파일을 읽습니다. 그리고 큰 모델의 가중치는 이미지에 넣지 않고 실행할 때 객체 저장소에서 받는 방식이 권장되기 때문에([EKS 모범 사례](https://docs.aws.amazon.com/eks/latest/best-practices/aiml-performance.html)) 노드가 받는 것은 가중치 없이 CUDA, PyTorch 그리고 추론 엔진이 든 런타임 이미지입니다. 이 이미지는 노드가 늘어날 때마다 새 노드가 처음부터 받아야 하는데, GKE의 [Image streaming](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/image-streaming), AKS의 [Artifact Streaming](https://github.com/Azure/AKS/releases/tag/2026-07-17) 그리고 EKS의 [SOCI 병렬 pull](https://docs.aws.amazon.com/eks/latest/best-practices/aiml-performance.html)처럼 클라우드마다 이미지를 빠르게 받는 기능을 따로 제공하는 것도 이 시간이 실제 운영에서 문제가 되기 때문으로 보입니다. 그렇다면 이런 이미지에는 overlayfs 외에 다른 좋은 선택지가 있지 않을까요? 저도 이 부분이 궁금해서 이번 측정을 시작하게 되었습니다. 레이어를 저장하는 형태가 다르면 언팩 시간, 디스크 사용량, 메모리 사용량 그리고 파일을 읽는 속도도 달라질 텐데, 큰 이미지에서 얼마나 차이가 생기는지는 직접 확인해 봐야 알 수 있었습니다. 범위는 containerd를 직접 사용하는 환경 그리고 새로 설치하면 containerd 이미지 저장소를 기본으로 사용하는 도커(Docker) 엔진 29 이상입니다. 반면 CRI-O와 Podman은 containers/storage라는 별도의 저장 계층을 사용하기 때문에 이번 범위에 넣지 않았습니다.
 
 결론부터 말씀드리면 {{< hl >}}**모든 항목에서 overlayfs보다 나은 스냅샷터**{{< /hl >}}는 없었습니다. 끝까지 측정한 후보 4종마다 overlayfs보다 나은 항목이 있었지만 그 대신 다른 항목에서 비용이 들었고 레이어가 100개인 이미지에서는 받지 못하거나 컨테이너를 만들지 못한 조합도 있었습니다. 그래서 이 글에서는 어느 후보가 빠른지보다 실패한 경우와 스냅샷터를 바꾸기 전에 확인해야 하는 것을 중심으로 정리해 보겠습니다. 전체 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/snapshotter-benchmark)에 있습니다.
 
@@ -127,7 +127,7 @@ containerd 2.5(2027년 1월 6일 예정)부터는 erofs 레이어를 만드는 �
 
 ## 왜 이런 결과가 나올까요?
 
-우선 2.4.1의 erofs가 vLLM에서만 언팩이 35% 길었던 것은 vLLM 이미지의 레이어 1개(압축 5.97GB)에 flashinfer 커널 파일 70,651개가 한 디렉터리에 들어 있고 mkfs.erofs 1.9.4가 항목을 넣을 때마다 그 디렉터리를 처음부터 탐색하기 때문입니다. 합성 tar로 시험해 보니 한 디렉터리에 항목 7만 개를 넣으면 29.7초, 같은 수를 디렉터리 70개로 나누면 0.28초가 소요되었습니다.
+우선 2.4.1의 erofs가 vLLM에서만 언팩이 35% 길었던 것은 vLLM 이미지의 레이어 1개(압축 5.97GB)에 flashinfer 커널 파일 70,651개가 한 디렉터리에 들어 있고 mkfs.erofs 1.9.4가 항목을 넣을 때마다 그 디렉터리를 처음부터 탐색하기 때문입니다. 합성 tar로 시험해 보니 한 디렉터리에 항목 7만 개를 넣으면 29.7초, 같은 수를 디렉터리 70개로 나누면 0.28초가 소요되었습니다. 그리고 Microsoft가 2026년 4월에 공개한 [LLM 컨테이너 콜드 스타트 측정](https://techcommunity.microsoft.com/blog/linuxandopensourceblog/dissecting-llm-container-cold-start-where-the-time-actually-goes/4508831)에서도 vLLM 이미지는 EROFS 스냅샷터의 pull이 overlayfs보다 길었습니다. 그 측정은 조건마다 2~3회라 방향만 참고할 수 있습니다.
 
 erofs가 다른 이미지에서도 언팩 시간을 크게 줄이지 못한 것은 언팩 시간의 상당 부분을 gzip 압축 해제가 차지하기 때문입니다. overlayfs와 erofs만 비교했던 앞 단계 측정(containerd 작업 디스크 ext4)에서 erofs로 받은 NeMo의 언팩은 overlayfs보다 11% 짧았는데, 같은 레이어를 압축 해제만 해 보니 NeMo 언팩 시간의 63\~70%(overlayfs 63%, erofs 70%)가 스냅샷터와 관계없는 해제였습니다. 이 때문에 나머지인 파일시스템을 만드는 부분은 erofs가 29% 짧았는데도 전체로는 11%에 그쳤습니다(containerd가 해제와 쓰기를 겹쳐서 진행하므로 근사값입니다).
 

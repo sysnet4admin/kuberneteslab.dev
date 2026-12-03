@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="440" fill="white"/>
+<text x="24.0" y="32.0" font-size="17" fill="#222" text-anchor="start" font-weight="bold">What the snapshotter does in containerd, and the 7 candidates compared</text>
+<text x="24.0" y="54.0" font-size="10.5" fill="#555" text-anchor="start">Snapshotters in the containerd 2.4.1 release binary. Images: CUDA, vLLM, NeMo (4.9~20.0GB compressed). containerd logo from the CNCF artwork repository.</text>
+<rect x="24.0" y="84.0" width="150.0" height="62.0" rx="8" fill="#f7f7f5" stroke="#bbb" stroke-width="1"/>
+<text x="99.0" y="111.0" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">Registry</text>
+<text x="99.0" y="129.0" font-size="10.5" fill="#555" text-anchor="middle">image layers (tar.gz)</text>
+<rect x="250.0" y="84.0" width="160.0" height="62.0" rx="8" fill="#f7f7f5" stroke="#bbb" stroke-width="1"/>
+<rect x="486.0" y="84.0" width="150.0" height="62.0" rx="8" fill="#f7f7f5" stroke="#bbb" stroke-width="1"/>
+<text x="561.0" y="111.0" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">Snapshotter</text>
+<text x="561.0" y="129.0" font-size="10.5" fill="#555" text-anchor="middle">chosen in containerd config</text>
+<rect x="722.0" y="84.0" width="154.0" height="62.0" rx="8" fill="#f7f7f5" stroke="#bbb" stroke-width="1"/>
+<text x="799.0" y="111.0" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">Container</text>
+<text x="799.0" y="129.0" font-size="10.5" fill="#555" text-anchor="middle">mounted as rootfs</text>
+<svg x="274.0" y="100.0" width="112.1" height="30.0" viewBox="-2.60 -2.60 187.07 50.07"><path d="M151 1v43h30V1h-30zm25 38h-20V20h14v-7h6v26z"/><path d="M162 25h8v9h-8z"/><path d="M65 14h-4v7h-3v4h3v14h8v-4h-4V25h4v-4h-4zm10 11h10v3H71v11h18V21H75v4zm10 10H75v-3h10v3zm6-14h4v18h-4zm-47 0h-3v18h4V25h7v14h4V21h-3zM1 21v18h18v-4H5V25h14v-4H4zm20 3.5V39h18V21H21v3.5zm4 .5h10v10H25V25zm66-11h4v4h-4zm46 7h-4v18h4V25h11v-4zm-36.5 0H97v18h4V25h7v14h4V21h-3.5zm13.5 0v18h15v-4h-11v-3h13V21h-17zm4 4h9v3h-9v-3z" opacity=".66"/></svg>
+<line x1="178.0" y1="115.0" x2="242.0" y2="115.0" stroke="#777" stroke-width="1.8" stroke-dasharray="5,4"/>
+<polygon points="248,115.0 240,110.0 240,120.0" fill="#777"/>
+<text x="212.0" y="105.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">download</text>
+<text x="212.0" y="135.0" font-size="9.5" fill="#555" text-anchor="middle">(not measured)</text>
+<line x1="414.0" y1="115.0" x2="478.0" y2="115.0" stroke="#777" stroke-width="1.8"/>
+<polygon points="484,115.0 476,110.0 476,120.0" fill="#777"/>
+<text x="448.0" y="105.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">unpack</text>
+<text x="448.0" y="135.0" font-size="9.5" fill="#555" text-anchor="middle">(measured)</text>
+<line x1="640.0" y1="115.0" x2="714.0" y2="115.0" stroke="#777" stroke-width="1.8"/>
+<polygon points="720,115.0 712,110.0 712,120.0" fill="#777"/>
+<text x="679.0" y="105.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">reads</text>
+<text x="679.0" y="135.0" font-size="9.5" fill="#555" text-anchor="middle">(measured)</text>
+<line x1="561.0" y1="146.0" x2="78.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="20.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+<rect x="20.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#2e8b57"/>
+<text x="78.0" y="246.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">overlayfs</text>
+<text x="78.0" y="272.0" font-size="10.5" fill="#555" text-anchor="middle">a directory</text>
+<text x="78.0" y="288.0" font-size="10.5" fill="#555" text-anchor="middle">per layer</text>
+<rect x="49.3" y="308.0" width="57.4" height="20.0" rx="10" fill="#e8f2ea"/>
+<text x="78.0" y="322.0" font-size="10" fill="#555" text-anchor="middle">default</text>
+<line x1="561.0" y1="146.0" x2="202.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="144.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#ccc" stroke-width="1"/>
+<rect x="144.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#c9c9c9"/>
+<text x="202.0" y="246.0" font-size="14" fill="#888" text-anchor="middle" font-weight="bold">native</text>
+<text x="202.0" y="272.0" font-size="10.5" fill="#999" text-anchor="middle">full copy of the</text>
+<text x="202.0" y="288.0" font-size="10.5" fill="#999" text-anchor="middle">parent per layer</text>
+<rect x="157.8" y="308.0" width="88.4" height="20.0" rx="10" fill="#eeeeee"/>
+<text x="202.0" y="322.0" font-size="10" fill="#555" text-anchor="middle">screened out</text>
+<line x1="561.0" y1="146.0" x2="326.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="268.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+<rect x="268.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#2f6db5"/>
+<text x="326.0" y="246.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">erofs</text>
+<text x="326.0" y="272.0" font-size="10.5" fill="#555" text-anchor="middle">an erofs image</text>
+<text x="326.0" y="288.0" font-size="10.5" fill="#555" text-anchor="middle">file per layer</text>
+<line x1="561.0" y1="146.0" x2="450.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="392.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+<rect x="392.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#d9762b"/>
+<text x="450.0" y="246.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">zfs</text>
+<text x="450.0" y="272.0" font-size="10.5" fill="#555" text-anchor="middle">dataset</text>
+<text x="450.0" y="288.0" font-size="10.5" fill="#555" text-anchor="middle">snapshots</text>
+<line x1="561.0" y1="146.0" x2="574.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="516.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#ccc" stroke-width="1"/>
+<rect x="516.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#c9c9c9"/>
+<text x="574.0" y="246.0" font-size="14" fill="#888" text-anchor="middle" font-weight="bold">btrfs</text>
+<text x="574.0" y="272.0" font-size="10.5" fill="#999" text-anchor="middle">subvolume</text>
+<text x="574.0" y="288.0" font-size="10.5" fill="#999" text-anchor="middle">snapshots</text>
+<rect x="529.8" y="308.0" width="88.4" height="20.0" rx="10" fill="#eeeeee"/>
+<text x="574.0" y="322.0" font-size="10" fill="#555" text-anchor="middle">screened out</text>
+<line x1="561.0" y1="146.0" x2="698.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="640.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+<rect x="640.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#b8438f"/>
+<text x="698.0" y="246.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">devmapper</text>
+<text x="698.0" y="272.0" font-size="10.5" fill="#555" text-anchor="middle">ext4 on a thin</text>
+<text x="698.0" y="288.0" font-size="10.5" fill="#555" text-anchor="middle">device per snapshot</text>
+<line x1="561.0" y1="146.0" x2="822.0" y2="210.0" stroke="#c9c9c9" stroke-width="1.2"/>
+<rect x="764.0" y="210.0" width="116.0" height="128.0" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="1"/>
+<rect x="764.0" y="210.0" width="116.0" height="8.0" rx="3" fill="#b8438f"/>
+<text x="822.0" y="246.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">blockfile</text>
+<text x="822.0" y="272.0" font-size="10.5" fill="#555" text-anchor="middle">ext4 on a block</text>
+<text x="822.0" y="288.0" font-size="10.5" fill="#555" text-anchor="middle">file per snapshot</text>
+<rect x="20.0" y="362.0" width="14.0" height="14.0" rx="2" fill="#2e8b57"/>
+<text x="40.0" y="373.0" font-size="11" fill="#222" text-anchor="start">directory</text>
+<rect x="123.6" y="362.0" width="14.0" height="14.0" rx="2" fill="#2f6db5"/>
+<text x="143.6" y="373.0" font-size="11" fill="#222" text-anchor="start">filesystem image</text>
+<rect x="272.0" y="362.0" width="14.0" height="14.0" rx="2" fill="#d9762b"/>
+<text x="292.0" y="373.0" font-size="11" fill="#222" text-anchor="start">filesystem snapshot</text>
+<rect x="439.6" y="362.0" width="14.0" height="14.0" rx="2" fill="#b8438f"/>
+<text x="459.6" y="373.0" font-size="11" fill="#222" text-anchor="start">block device</text>
+<text x="20.0" y="402.0" font-size="10.5" fill="#555" text-anchor="start">btrfs and native could not pull the 100-layer NeMo image and were screened out; the other 5 were measured to the end.</text>
+</svg>

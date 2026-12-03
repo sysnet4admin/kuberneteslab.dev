@@ -102,7 +102,7 @@ title이 없으면 캡션도 번호도 안 붙고 그냥 `<img>`로 나간다. �
 | 정본 | 슬러그 |
 |---|---|
 | 이 저장소의 content 파일 | k8s-small-cluster-cost-optimization, k8s-large-cluster-cost-optimization, cc-deck, gateway-api-poc, gateway-api-poc-v1.4, aiops-agent-benchmark, agentic-ai-gateway, vagrant-after-hcp-shutdown, vagrant-box-migration |
-| 연구 프로젝트의 `_PUBLISHING/blog/` | agents-md-migration, agents-md-native, mcp-stateless-migration, cni-standing-cost, agentgateway-mcp-enforcement, a2a-when-to-use, agent-router-mcp-gateway, mcp-server-benchmark, aiops-open-weight-benchmark |
+| 연구 프로젝트의 `_PUBLISHING/blog/` | agents-md-migration, agents-md-native, mcp-stateless-migration, cni-standing-cost, agentgateway-mcp-enforcement, a2a-when-to-use, agent-router-mcp-gateway, mcp-server-benchmark, aiops-open-weight-benchmark, snapshotter-benchmark |
 | 표준 아키텍처 작업 폴더의 `<장>/_PUBLISHING/blog/` | 2027-k8s-stnd-arch-backbrief, 2027-ai-stnd-arch-backbrief |
 
 이 중 gateway-api-poc와 agentic-ai-gateway는 매체 기고에서 파생한 글이다.
@@ -120,6 +120,20 @@ title이 없으면 캡션도 번호도 안 붙고 그냥 `<img>`로 나간다. �
 ```
 
 안에는 마크다운(목록, 코드체)을 그대로 쓸 수 있다. 인용문(>)은 인용에만 쓴다.
+
+## 형광 밑줄 (2026-12-03)
+
+글의 결론에 해당하는 핵심 구절은 굵게에 더해 `hl` 쇼트코드로 노란 밑줄을 긋는다(`layouts/shortcodes/hl.html`, 스타일은
+`assets/css/extended/custom.css`의 `mark.hl`).
+
+```
+결론부터 말씀드리면 {{</* hl */>}}**모든 항목에서 overlayfs보다 나은 스냅샷터**{{</* /hl */>}}는 없었습니다.
+```
+
+- 결론 구절에만 쓴다. 결론이 여러 개면 그 수만큼, 한 글에 많아야 2~3곳.
+- 결론을 노트 상자로 감싸지 않는다. 노트와 같은 모양이라 곁가지처럼 보이고 과하다.
+- 글자 아래 절반을 칠하는 띠와 전체 칠하기는 가독성이 떨어져 쓰지 않는다.
+- 밑줄은 `text-decoration`이 아니라 배경 띠로 그린다. 한글은 글자 폭에 오른쪽 여백이 있어서 `text-decoration`이 오른쪽으로 치우쳐 보인다.
 
 ## promo 하위 사이트 (promo.kuberneteslab.dev, 2026-10-03)
 

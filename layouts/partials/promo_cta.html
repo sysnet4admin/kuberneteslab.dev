@@ -32,6 +32,7 @@
       var rate = el.querySelector('.promo-cta-rate strong');
       var state = el.querySelector('.promo-cta-rate span');
       var desc = el.querySelector('.promo-cta-body p');
+      var standing = { rate: rate.textContent, state: state.textContent, desc: desc.textContent };
       var when = end.toLocaleDateString(ko ? 'ko-KR' : 'en-US', {
         timeZone: ko ? 'Asia/Seoul' : 'UTC', month: 'long', day: 'numeric'
       });
@@ -51,6 +52,35 @@
             ? 'Until ' + when + ': ' + p.max + '% on both bundles and single certifications. Year-round it is ' + d.standing + '%.'
             : 'Until ' + when + ': up to ' + p.max + '% off. Year-round it is ' + d.standing + '%.';
       }
+      // 남은 시간을 1초마다 줄이고 0이 되면 상시 할인 안내로 되돌린다
+      state.textContent = ko ? '진행 중' : 'Now on';
+      var cd = document.createElement('div');
+      cd.className = 'promo-cta-countdown';
+      cd.setAttribute('role', 'timer');
+      cd.setAttribute('aria-live', 'off');
+      cd.appendChild(document.createTextNode(ko ? '남은 시간 ' : 'Time left '));
+      var val = document.createElement('strong');
+      cd.appendChild(val);
+      el.querySelector('.promo-cta-body').appendChild(cd);
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      var timer;
+      function tick() {
+        var left = Math.floor((end - new Date()) / 1000);
+        if (left <= 0) {
+          clearInterval(timer);
+          cd.remove();
+          rate.textContent = standing.rate;
+          state.textContent = standing.state;
+          desc.textContent = standing.desc;
+          return;
+        }
+        var dd = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600);
+        var m = Math.floor(left % 3600 / 60), s = left % 60;
+        var hms = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+        val.textContent = dd > 0 ? dd + (ko ? '일 ' : 'd ') + hms : hms;
+      }
+      tick();
+      timer = setInterval(tick, 1000);
     })
     .catch(function () {});
 })();

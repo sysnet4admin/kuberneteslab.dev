@@ -58,7 +58,7 @@ MCP와 A2A는 글로도 정리해 두었습니다. MCP는 2026년 7월 28일 개
 
 후보가 계속 늘고 있어서 격전지라고 부를 만한 칸이 2곳 있었습니다.
 
-**첫 번째는 AI와 에이전트 게이트웨이**입니다. 모델 호출과 도구 호출을 한곳에서 처리하는 게이트웨이는 쿠버네티스에 아직 표준 API가 없고 관리형 쿠버네티스도 각자 다른 제품으로 이 기능을 제공하고 있습니다. 그래서 성격이 서로 다른 agentgateway, Agent Router, LiteLLM 그리고 NeMo Guardrails 4개 모두 유망 표시를 달아 그림에 두었습니다. 이 중 NeMo Guardrails는 게이트웨이가 아니라 가드레일 라이브러리라서 그림에서는 이름 위에 "가드레일"이라고 작게 표기했습니다. 그리고 그림에 넣은 4개 외에도 Bifrost, Higress 그리고 Kuadrant 같은 후보가 더 있어서 칸은 크게 그렸습니다.
+**첫 번째는 AI 에이전트 게이트웨이**입니다. 모델 호출과 도구 호출을 한곳에서 처리하는 게이트웨이는 쿠버네티스에 아직 표준 API가 없고 관리형 쿠버네티스도 각자 다른 제품으로 이 기능을 제공하고 있습니다. 그래서 성격이 서로 다른 agentgateway, Agent Router, LiteLLM 그리고 NeMo Guardrails 4개 모두 유망 표시를 달아 그림에 두었습니다. 이 중 NeMo Guardrails는 게이트웨이가 아니라 가드레일 라이브러리라서 그림에서는 이름 위에 "가드레일"이라고 작게 표기했습니다. 그리고 그림에 넣은 4개 외에도 Bifrost, Higress 그리고 Kuadrant 같은 후보가 더 있어서 칸은 크게 그렸습니다.
 
 agentgateway와 Agent Router는 올해 직접 시험해 보고 그 결과를 글로 남겼습니다. 에이전틱 AI에서 게이트웨이가 왜 필요하고 어떤 역할을 하는지는 [요즘IT에 기고한 게이트웨이 글](https://yozm.wishket.com/magazine/detail/3999/)에서 다뤘습니다. 그리고 MCP 서버 앞에 agentgateway를 두었을 때 무엇을 막고 무엇을 기록할 수 있는지는 [MCP 앞에 게이트웨이를 두면 무엇이 달라질까요?](/ko/blog/agentgateway-mcp-enforcement/)에, Agent Router로 MCP 서버를 묶었을 때 달라지는 점과 그 비용은 [Agent Router로 MCP 서버를 묶으면 무엇이 달라질까요?](/ko/blog/agent-router-mcp-gateway/)에 측정 결과와 함께 정리했습니다. 관심이 있으시면 함께 읽어 보시는 게 좋을 것 같습니다.
 
@@ -96,7 +96,7 @@ Arize Phoenix는 LLM과 에이전트 관측가능성 칸의 후보였지만 다�
 
 ## 내년에 다시 확인할 도구
 
-2028년 표준 아키텍처에서는 특히 AI와 에이전트 게이트웨이에 쿠버네티스의 표준 API가 생기는지, 에이전트 실행 환경의 여러 도구가 어떤 모습으로 정리되는지 그리고 MLflow와 Kubeflow의 연동이 어디까지 진행되는지를 다시 확인할 생각입니다.
+2028년 표준 아키텍처에서는 특히 AI 에이전트 게이트웨이에 쿠버네티스의 표준 API가 생기는지, 에이전트 실행 환경의 여러 도구가 어떤 모습으로 정리되는지 그리고 MLflow와 Kubeflow의 연동이 어디까지 진행되는지를 다시 확인할 생각입니다.
 
 AI 장에 있는 MCP, A2A, agentgateway, Agent Router 그리고 OpenSandbox는 모두 에이전틱 AI 재단(AAIF, Agentic AI Foundation)이 호스팅하는 프로젝트입니다. 이런 프로젝트를 한국어로 함께 공부하고 기여하는 커뮤니티인 [Agentic AI Korea](https://agenticaikorea.org/)를 2026년 11월에 시작했으니 관심 있으신 분들은 함께해 주시면 좋겠습니다.
 

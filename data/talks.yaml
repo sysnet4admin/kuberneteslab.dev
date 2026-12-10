@@ -5,6 +5,7 @@
 # date_label은 화면에 보일 날짜(여러 날 행사)이고 없으면 date를 쓴다. year만 있는 항목은 이력에만 보인다.
 # 값이 언어마다 다르면 {ko: ..., en: ...}로 쓴다.
 # sched_site에 행사의 sched 주소를 적어 두면 세션 링크가 공개될 때 발표 링크 감지 워크플로가 이슈로 알린다.
+# 발표가 끝났는데 UTC-12 기준 날짜가 아직 지나지 않았으면 done: true를 적어 바로 이력으로 내린다.
 talks:
 - date: '2027-03-16'
   event: KubeCon EU (Barcelona)
@@ -43,6 +44,7 @@ talks:
       ko: /ko/archives/recaps/kubecon-na-2026/
       en: /en/archives/recaps/kubecon-na-2026/
 - date: '2026-12-09'
+  done: true
   event: Open Source Summit Japan (Tokyo)
   title: 'One .md File for Every AI Agent: Gains, Losses, and Costs'
   links:

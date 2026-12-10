@@ -11,7 +11,8 @@
 {{- $old := slice -}}
 {{- range hugo.Data.talks.talks -}}
   {{- if .date -}}
-    {{- if ge .date $today }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end -}}
+    {{- /* done: true면 날짜와 관계없이 이력으로 내린다(현지에서 이미 끝난 발표) */ -}}
+    {{- if and (ge .date $today) (not .done) }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end -}}
   {{- else -}}
     {{- $old = $old | append . -}}
   {{- end -}}

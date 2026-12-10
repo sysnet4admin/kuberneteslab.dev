@@ -6,6 +6,12 @@
 # 값이 언어마다 다르면 {ko: ..., en: ...}로 쓴다.
 # sched_site에 행사의 sched 주소를 적어 두면 세션 링크가 공개될 때 발표 링크 감지 워크플로가 이슈로 알린다.
 talks:
+- date: '2027-03-16'
+  event: KubeCon EU (Barcelona)
+  title: How Much CPU and Memory Does Your CNI Use? I Measured 5 Open Source CNIs
+  links:
+  - label: schedule
+    url: https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/?id=1347987
 - date: '2026-11-11'
   event: KubeCon NA (Salt Lake City)
   title:
@@ -42,6 +48,10 @@ talks:
   links:
   - label: sched
     url: https://ossjapan2026.sched.com/event/2YNTQ
+  - label:
+      ko: 자료
+      en: materials
+    url: https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan
 - year: 2026
   event:
     ko: 오픈소스 테크데이 (ETRI)

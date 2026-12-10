@@ -52,8 +52,22 @@
             ? 'Until ' + when + ': ' + p.max + '% on both bundles and single certifications. Year-round it is ' + d.standing + '%.'
             : 'Until ' + when + ': up to ' + p.max + '% off. Year-round it is ' + d.standing + '%.';
       }
-      // 남은 시간을 1초마다 줄이고 0이 되면 상시 할인 안내로 되돌린다
       state.textContent = ko ? '진행 중' : 'Now on';
+      function restore() {
+        rate.textContent = standing.rate;
+        state.textContent = standing.state;
+        desc.textContent = standing.desc;
+      }
+      // 공지된 마감 뒤에도 코드가 적용되는 기간(grace)에는 날짜와 남은 시간 대신 그 사실을 보인다.
+      // 이때 end는 화면 표시를 끝낼 시각이라 마감처럼 보이지 않게 남은 시간을 두지 않는다
+      if (p.grace) {
+        desc.textContent = ko
+          ? '번들 ' + p.bundle + '%, 단일 자격증 ' + p.single + '% 코드가 마감 뒤에도 아직 적용됩니다. 평소에는 상시 ' + d.standing + '%입니다.'
+          : 'The ' + p.bundle + '% bundle and ' + p.single + '% single certification codes still work after the deadline. Year-round it is ' + d.standing + '%.';
+        setTimeout(restore, Math.min(end - now, 2147483647));
+        return;
+      }
+      // 남은 시간을 1초마다 줄이고 0이 되면 상시 할인 안내로 되돌린다
       var cd = document.createElement('div');
       cd.className = 'promo-cta-countdown';
       cd.setAttribute('role', 'timer');
@@ -69,9 +83,7 @@
         if (left <= 0) {
           clearInterval(timer);
           cd.remove();
-          rate.textContent = standing.rate;
-          state.textContent = standing.state;
-          desc.textContent = standing.desc;
+          restore();
           return;
         }
         var dd = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600);

@@ -54,6 +54,12 @@ talks:
       ko: 자료
       en: materials
     url: https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan
+  - label:
+      ko: 후기
+      en: recap
+    url:
+      ko: /ko/archives/recaps/oss-summit-japan-2026/
+      en: /en/archives/recaps/oss-summit-japan-2026/
 - year: 2026
   event:
     ko: 오픈소스 테크데이 (ETRI)

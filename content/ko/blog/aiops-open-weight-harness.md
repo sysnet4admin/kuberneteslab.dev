@@ -9,7 +9,7 @@ summary: "같은 모델을 Codex CLI, goose 그리고 opencode로 실행했을 �
 ShowToc: true
 TocOpen: true
 cover:
-    image: "/images/og/aiops-open-weight-harness.jpg"
+    image: "/images/og/aiops-open-weight-harness-ko.jpg"
     alt: "같은 모델인데 하네스를 바꾸면 에이전트의 행동도 달라질까요?"
     hidden: true
 ---

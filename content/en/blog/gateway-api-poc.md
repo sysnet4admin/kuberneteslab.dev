@@ -283,4 +283,4 @@ Rate limiting is **not included in the Gateway API standard spec.** Each impleme
 ## References
 
 - [yozm.wishket.com: PoC of 7 Kubernetes Gateway Implementations](https://yozm.wishket.com/magazine/detail/3559/): Full context including background and concepts
-- [GitHub: gateway-PoC](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC): 17-test automation scripts and detailed results
+- [GitHub: gateway-PoC](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc): 17-test automation scripts and detailed results

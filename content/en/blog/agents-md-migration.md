@@ -22,7 +22,7 @@ If your team uses AI coding agents, your repository root probably collects files
 
 But Claude Code does not read AGENTS.md natively yet ([issue #34235](https://github.com/anthropics/claude-code/issues/34235)). Migrating requires a workaround: either keep a single `@AGENTS.md` import line in `CLAUDE.md`, or turn `CLAUDE.md` into a symlink pointing at `AGENTS.md`.
 
-That is where the worry starts. A context file loads on every agent session, so even a small cost in the indirection compounds across every session your team runs. Princeton's [measurement study](https://arxiv.org/abs/2601.20404) covered only Codex, which reads AGENTS.md natively; nobody had measured the import or symlink path. So I measured it. The numbers and the reproduction steps are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration).
+That is where the worry starts. A context file loads on every agent session, so even a small cost in the indirection compounds across every session your team runs. Princeton's [measurement study](https://arxiv.org/abs/2601.20404) covered only Codex, which reads AGENTS.md natively; nobody had measured the import or symlink path. So I measured it. The numbers and the reproduction steps are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration).
 
 ## What was measured
 
@@ -54,7 +54,7 @@ The table was corrected on 2026-11-25. In two runs Claude Code emitted two usage
 
 On no model does B systematically exceed the symlink (C). On four models the import came in 1 to 4% lower; on Sonnet 5 it measured +4.9%, but the symlink moved by +4.6% in the same runs. A symlink cannot mechanically differ from native, so a delta that moves with it is run variance, not a delivery cost.
 
-Wall time swings more, but with no direction: B is faster on some models and slower on others, and the largest time gaps come with near-zero token gaps. A delivery-method overhead would push one way consistently; this pattern is the agent taking a slightly different solution path each run. Per-model numbers are in the [README results section](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration).
+Wall time swings more, but with no direction: B is faster on some models and slower on others, and the largest time gaps come with near-zero token gaps. A delivery-method overhead would push one way consistently; this pattern is the agent taking a slightly different solution path each run. Per-model numbers are in the [README results section](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration).
 
 ## Why it comes out this way
 
@@ -70,4 +70,4 @@ Two caveats. First, this measurement answers the speed and token-cost question; 
 
 ## Closing
 
-What blocks a migration is usually an unmeasured worry. "It might be slower" does not go away until someone measures it. Measured, there was no penalty on any configuration from Haiku to Fable, across two Sonnet generations. The harness, cluster provisioning, and aggregation scripts are all in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration), so you can run the same comparison with your own context file.
+What blocks a migration is usually an unmeasured worry. "It might be slower" does not go away until someone measures it. Measured, there was no penalty on any configuration from Haiku to Fable, across two Sonnet generations. The harness, cluster provisioning, and aggregation scripts are all in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration), so you can run the same comparison with your own context file.

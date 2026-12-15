@@ -31,7 +31,7 @@ staying on the old spec is a legitimate choice. This is the walkthrough for
 after you have decided to move.
 
 Everything below is reproducible from the harness:
-https://github.com/sysnet4admin/Research/tree/main/mcp-migration
+https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-migration
 
 ## What you need
 

@@ -94,7 +94,7 @@ HTTP+JSON(SDK에서는 REST라고 부릅니다)과 gRPC 3가지 방식 중 하�
 JSON-RPC 서버입니다. 환경은 버추얼박스(VirtualBox) 3노드 쿠버네티스 1.37.0이라
 절대 수치보다는 구현 사이의 상대 비교로 읽어 주시는 것이 좋겠습니다. 자세한
 조건과 항목별 판정은 [공개
-저장소](https://github.com/sysnet4admin/Research/tree/main/a2a-study)에
+저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/a2a-study)에
 있습니다.
 
 ## 얻는 것은 진행 확인과 취소의 규약
@@ -382,7 +382,7 @@ v1.0으로 바꾸면 바이트가 그만큼 내려갑니다.
 합니다.
 
 측정에 사용한 스크립트와 매니페스트, 그리고 항목별 판정 표는 [공개
-저장소](https://github.com/sysnet4admin/Research/tree/main/a2a-study)에 정리해
+저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/a2a-study)에 정리해
 두었으니 직접 돌려 보고 싶으신 분들은 참고하시기 바랍니다. 다른 환경에서 재현해
 보신 결과가 있다면 알려 주시면 좋겠습니다.
 

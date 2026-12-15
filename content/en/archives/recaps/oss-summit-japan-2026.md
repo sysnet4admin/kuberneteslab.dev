@@ -90,7 +90,7 @@ choice, because one of them can be skipped without a warning. I recommend keepin
 single AGENTS.md. The
 [slides and demos](https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan)
 and the
-[measurements](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration)
+[measurements](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)
 are public.
 
 Since the talk was in Japan, I printed two handouts in Japanese, 100 copies of each, and

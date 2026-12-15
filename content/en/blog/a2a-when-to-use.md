@@ -95,7 +95,7 @@ is a minimal JSON-RPC server from the standard library. The environment is a
 three-node Kubernetes 1.37.0 on VirtualBox, so read the numbers as relative
 comparisons between implementations rather than absolute values. The exact
 conditions and the per-item verdicts are in the
-[public repository](https://github.com/sysnet4admin/Research/tree/main/a2a-study).
+[public repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/a2a-study).
 
 ## What you get: a contract for progress and cancellation
 
@@ -403,7 +403,7 @@ did not make the SDK's default setup check it. Read what the card says and what
 the server does as two separate things.
 
 The scripts, the manifests and the per-item verdict table are in the
-[public repository](https://github.com/sysnet4admin/Research/tree/main/a2a-study),
+[public repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/a2a-study),
 so have a look if you want to run it yourself. If you reproduce any of it in a
 different environment I would like to hear about it.
 

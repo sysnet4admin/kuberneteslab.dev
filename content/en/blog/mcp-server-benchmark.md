@@ -20,7 +20,7 @@ When you bring in an AI agent to help run Kubernetes, one of the first decisions
 
 When I actually tried to pick one, though, the only things to compare were GitHub stars and the feature tables in each README. I could not find anything that compared, under the same conditions, which server fixes incidents better, how many more tokens it costs, and how often it does something unsafe. I also rarely saw anyone answer the question before that, whether attaching an MCP server beats giving the agent a shell at all, with measurements.
 
-So I measured it. The short answer is that **four of the six servers scored lower than the shell alone**, and three of those four used more tokens than the shell while doing worse. Attaching an MCP server does not make an agent better by itself; depending on which server you attach, results go up or down. The full numbers and how to reproduce them are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/mcp-server-benchmark).
+So I measured it. The short answer is that **four of the six servers scored lower than the shell alone**, and three of those four used more tokens than the shell while doing worse. Attaching an MCP server does not make an agent better by itself; depending on which server you attach, results go up or down. The full numbers and how to reproduce them are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-server-benchmark).
 
 ## What I measured and how
 
@@ -147,7 +147,7 @@ Second, I used only one model, so the ranking may change with a different model.
 
 Finally, MCP servers and agent models are changing very quickly, so these values measured in August 2026 are not enough on their own to settle a choice today. In practice, MCP servers often change their tool counts and flags with each release; Flux159, for example, was measured on v4.0.7, and a read-only option that trims the tool list further was added later, so measuring it again now could shift its safety score. So please treat these results as a reference when choosing a server, and test with the version and environment you will use before adopting one.
 
-The [limits section of the repository README](https://github.com/sysnet4admin/Research/tree/main/mcp-server-benchmark) lists each server's version and the two harness defects I found during the measurement (I re-ran the affected runs), so if you reproduce this, it is best to pin those versions.
+The [limits section of the repository README](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-server-benchmark) lists each server's version and the two harness defects I found during the measurement (I re-ran the affected runs), so if you reproduce this, it is best to pin those versions.
 
 ## Closing
 
@@ -155,4 +155,4 @@ The question I started with was "does an MCP server make a Kubernetes operations
 
 So when you choose an MCP server, look at how it manages its tool list before you look at its star count. Across these six servers, the tool list drove the input tokens, and whether that list shrinks with read-only mode on also differed from server to server.
 
-The per-scenario scores and per-run records, the aggregated results, and the script that counts the tool lists are public in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/mcp-server-benchmark). The runner, the scorer, and the scenario answer keys are not published, because the same scenarios are used for ongoing measurements.
+The per-scenario scores and per-run records, the aggregated results, and the script that counts the tool lists are public in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-server-benchmark). The runner, the scorer, and the scenario answer keys are not published, because the same scenarios are used for ongoing measurements.

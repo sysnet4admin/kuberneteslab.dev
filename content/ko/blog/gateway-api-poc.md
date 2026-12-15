@@ -283,4 +283,4 @@ Rate Limiting은 **Gateway API 표준 스펙에 포함되어 있지 않습니다
 ## 참고 자료
 
 - [요즘IT 기사: 쿠버네티스 7개 주요 게이트웨이 기술 검증(PoC)하기](https://yozm.wishket.com/magazine/detail/3559/): 배경과 개념을 포함한 전체 내용
-- [GitHub: gateway-PoC](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC): 17개 테스트 자동화 스크립트 및 상세 결과
+- [GitHub: gateway-PoC](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc): 17개 테스트 자동화 스크립트 및 상세 결과

@@ -374,7 +374,7 @@ unwrap the session ID, and lowering one helm value took the response to 1.55ms a
 throughput to 805 requests per second.
 
 The manifests, harnesses, condition definitions and raw data are in the
-[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agent-router-study).
+[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agent-router-study).
 The other MCP gateway under the same foundation, measured earlier with the same frame, is in
 [agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study).
 If you reproduce this in a different environment, I would be glad to hear what you find.

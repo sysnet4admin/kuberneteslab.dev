@@ -86,7 +86,7 @@ Choochotkaew 그리고 Antonia von den Driesch 님과도 인사를 나누고 함
 옮겨도 추가로 드는 토큰 비용은 없었습니다. 오히려 파일 2개를 함께 두면 한쪽이 경고 없이 무시될 수 있어서
 AGENTS.md 1개만 유지하시는 게 좋을 것 같습니다. 이 내용을 담은
 [슬라이드와 데모](https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan) 그리고
-[측정 결과](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration)는 저장소에
+[측정 결과](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)는 저장소에
 올려뒀습니다.
 
 일본에서 하는 발표라서

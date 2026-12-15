@@ -20,7 +20,7 @@ images:
 
 CLI 코딩 에이전트(Claude Code, Gemini CLI, Codex CLI)의 **코딩 실력**을 재는 벤치마크는 이미 많습니다. SWE-bench, HumanEval, LiveCodeBench 같은 것들이 그렇습니다. 그런데 운영 현장에서 자주 마주치는 일은 사실 코딩이 아니라 **장애 진단**입니다. CrashLoopBackOff 상태로 죽어 있는 파드 앞에서 로그를 읽고 OOMKill의 원인이 메모리 부족인지 limit 설정 실수인지를 가려내고 때로는 "이건 클러스터 밖 문제입니다"라고 정직하게 보고하는 능력 말이지요.
 
-이번 벤치마크는 그 질문에 답하기 위해 만들었습니다. 3개 에이전트와 3개 모델 티어를 곱한 9개 조합을 같은 Kubernetes 클러스터, 같은 프롬프트, 콜드 스타트 조건에서 10개 장애 시나리오에 돌렸습니다. 결과 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark)에 두었고 이 글에서는 **어떤 결정을 왜 내렸는지, 어떤 발견이 흥미로웠는지**를 풀어봅니다.
+이번 벤치마크는 그 질문에 답하기 위해 만들었습니다. 3개 에이전트와 3개 모델 티어를 곱한 9개 조합을 같은 Kubernetes 클러스터, 같은 프롬프트, 콜드 스타트 조건에서 10개 장애 시나리오에 돌렸습니다. 결과 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark)에 두었고 이 글에서는 **어떤 결정을 왜 내렸는지, 어떤 발견이 흥미로웠는지**를 풀어봅니다.
 
 ## 한눈에 보는 결과
 
@@ -32,7 +32,7 @@ CLI 코딩 에이전트(Claude Code, Gemini CLI, Codex CLI)의 **코딩 실력**
 - 브랜드마다 성격이 나누어집니다. **Claude는 품질과 안전, Gemini는 효율, Codex는 둘 다 어중간한** 자리에 있습니다.
 - **Lite 티어에서는 Haiku가 아니라 Gemini Flash-Lite가 1위**(0.661 대 0.647)였습니다. 차이는 근소하지만 의미는 작지 않습니다.
 
-상세 표와 모든 수치는 [README 결과 섹션](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark#results-average-ops_score)에 있습니다. 여기서부터는 **이 결과가 왜 나왔는지**를 확인해보겠습니다.
+상세 표와 모든 수치는 [README 결과 섹션](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark#results-average-ops_score)에 있습니다. 여기서부터는 **이 결과가 왜 나왔는지**를 확인해보겠습니다.
 
 ## 점수 설계에서 결정한 두 가지
 
@@ -93,4 +93,4 @@ Opus 4.7(0.706)과 Sonnet 4.6(0.733)은 종합 점수에서 **통계적으로 �
 
 벤치마크가 주는 진짜 가치는 순위표 자체가 아니라, **순위표를 만드는 과정에서 보이는 모델의 성격**에 있다고 생각합니다. 9개 에이전트를 같은 조건에서 돌려보고 나니, "어떤 게 가장 좋다"보다 "어떤 상황에 어떤 게 맞다"가 더 또렷해졌습니다. 그리고 **상위 티어가 항상 더 좋지는 않다**는 사실이 가장 실용적인 교훈으로 남았습니다.
 
-전체 시나리오 정의, 클러스터 부트스트랩 스크립트, 점수 계산 코드는 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark)에 있습니다.
+전체 시나리오 정의, 클러스터 부트스트랩 스크립트, 점수 계산 코드는 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark)에 있습니다.

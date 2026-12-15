@@ -362,7 +362,7 @@ agentgateway는 같은 자리에서 같은 trace-id에 자기 span-id를 붙여�
 805건으로 바뀌었습니다.
 
 측정에 쓴 매니페스트와 하네스, 조건 정의와 원자료는
-[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agent-router-study)에
+[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agent-router-study)에
 공개해 두었으니 참고하시기 바랍니다. 같은 재단의 다른 MCP 게이트웨이를 같은 틀로 먼저
 측정한 기록은
 [agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study)에

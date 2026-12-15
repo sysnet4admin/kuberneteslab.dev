@@ -29,7 +29,7 @@ Vaswani가 신 스펙과 `sessionAffinity: None` 서비스를 짝지어 보여 �
 참고로 전환이 강제되는 시점은 없고 SDK가 기본으로 양쪽을 지원하므로 구 스펙에
 그대로 있어도 됩니다. 여기서는 옮기기로 정한 뒤의 절차를 다룹니다.
 
-아래 내용은 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/mcp-migration)의
+아래 내용은 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-migration)의
 하네스로 재현할 수 있습니다.
 
 ## 준비물

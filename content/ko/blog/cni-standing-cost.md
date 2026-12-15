@@ -38,7 +38,7 @@ Cilium으로 향하고 있습니다. 이관을 검토하는 팀이 마지막에 
 그래서 측정했습니다. Calico Open Source, Cilium, Flannel, Antrea, kube-router
 5종을 14개 구성으로 나누어 9일간 무인으로 측정했고 이후 추가 측정과 재측정을
 더해 유효 측정 73회분을 모았습니다.
-전체 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark)에
+전체 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark)에
 있습니다.
 
 {{< note title="[갱신] 2026년 10월 6일" >}}
@@ -46,7 +46,7 @@ Cilium으로 향하고 있습니다. 이관을 검토하는 팀이 마지막에 
 {{< /note >}}
 
 {{< note title="[갱신] 2026년 10월 19일" >}}
-발견 3에서 다룬 kube-router 동작의 원인을 발행 뒤에 확인해 업스트림에 제보했고 메인테이너가 올린 수정 PR이 2026년 10월 11일에 머지되었습니다. 이 내용을 반영해 발견 3에는 확인한 원인과 그 호출만 직접 바꿔 9월에 다시 측정한 결과를 덧붙였고 산점도에도 그 측정값을 속 빈 원으로 추가했습니다. 보다 상세한 수치는 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark)의 README에 정리되어 있으니 참고하시기 바랍니다.
+발견 3에서 다룬 kube-router 동작의 원인을 발행 뒤에 확인해 업스트림에 제보했고 메인테이너가 올린 수정 PR이 2026년 10월 11일에 머지되었습니다. 이 내용을 반영해 발견 3에는 확인한 원인과 그 호출만 직접 바꿔 9월에 다시 측정한 결과를 덧붙였고 산점도에도 그 측정값을 속 빈 원으로 추가했습니다. 보다 상세한 수치는 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark)의 README에 정리되어 있으니 참고하시기 바랍니다.
 {{< /note >}}
 
 ## 무엇을 어떻게 측정했나
@@ -217,6 +217,6 @@ FlowExporter도 +5~10MiB로 같은 경향이었습니다. 관측 스택의 실�
 수 있다는 것까지 확인했습니다.
 
 측정 조건 14개의 전체 표, 구성 요소별 상세 수치, 재현용 하네스는
-[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark)에
+[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark)에
 공개해 두었으니 참고하시기 바랍니다. 환경이 다른 곳에서 재현해 보신 결과가
 있다면 꼭 알려주시기 바랍니다.

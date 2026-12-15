@@ -20,7 +20,7 @@ images:
 
 There is no shortage of benchmarks for the **coding ability** of CLI agents such as Claude Code, Gemini CLI, and Codex CLI. SWE-bench, HumanEval, LiveCodeBench, and others all measure that side of the work. What you actually do in operations, though, is usually not coding. It is **incident diagnosis**: standing in front of a dead CrashLoopBackOff pod, reading the logs, deciding whether an OOMKill is a memory shortage or a misconfigured limit, and sometimes being honest enough to say "this problem is outside the cluster."
 
-This benchmark was built to answer that question. Nine combinations of three agents and three model tiers were run against the same Kubernetes cluster, the same prompts, and a cold start, across ten incident scenarios. The numbers and how to reproduce them live in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark). This post walks through **what decisions went into the scoring and why, and which findings turned out to be the most interesting.**
+This benchmark was built to answer that question. Nine combinations of three agents and three model tiers were run against the same Kubernetes cluster, the same prompts, and a cold start, across ten incident scenarios. The numbers and how to reproduce them live in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark). This post walks through **what decisions went into the scoring and why, and which findings turned out to be the most interesting.**
 
 ## The results at a glance
 
@@ -32,7 +32,7 @@ Reading the chart, three things stand out.
 - Each brand has a distinct personality. **Claude leads on quality and safety, Gemini on efficiency, and Codex sits in the middle of both.**
 - **In the Lite tier the winner is Gemini Flash-Lite, not Haiku** (0.661 vs. 0.647). The gap is small, but its meaning is not.
 
-The full table and all numbers are in the [README results section](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark#results-average-ops_score). From here we move into **why** the results came out this way.
+The full table and all numbers are in the [README results section](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark#results-average-ops_score). From here we move into **why** the results came out this way.
 
 ## Two scoring decisions that shape everything
 
@@ -93,4 +93,4 @@ One thing to keep in mind if you are evaluating this for adoption: **re-validate
 
 The real value of a benchmark is not the leaderboard itself, but **the personality of each model that the leaderboard process reveals**. Running these nine agents under identical conditions made it clearer that the right question is not "which one is best" but "which one is right for which situation." And the most practical takeaway turned out to be: **a higher tier is not always better**.
 
-Full scenario definitions, cluster bootstrap scripts, and scoring code are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/AIOps-Agent-Benchmark).
+Full scenario definitions, cluster bootstrap scripts, and scoring code are in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/aiops-agent-benchmark).

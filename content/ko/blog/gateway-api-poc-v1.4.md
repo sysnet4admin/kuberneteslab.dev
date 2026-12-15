@@ -22,7 +22,7 @@ cover:
 
 작년에 한 번 답을 내본 적이 있습니다. 7개 구현체를 17개 테스트로 100라운드 돌려 A/F 등급을 매겼지요. 그런데 그 채점 방식에 구조적인 허점이 있었습니다(지원하지 않는 기능이 감점으로 이어지지 않는 식으로요). 그 사이 구현체 버전과 Gateway API 표준도 올라갔고요. 그래서 이번에는 단순히 한 번 더 돌리는 대신, **채점 모델 자체를 공식 적합성(conformance) 체계로 갈아엎고** Gateway API v1.4 기준으로 처음부터 다시 만들었습니다. 결론도 꽤 바뀌었습니다. 작년에 점수가 낮았던 구현체들이 이번엔 사정이 달라졌거든요.
 
-전체 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC)에 두었고 이 글에서는 **무엇을 어떻게 측정하기로 했는지, 어떤 발견이 흥미로웠는지**를 풀어봅니다.
+전체 수치와 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc)에 두었고 이 글에서는 **무엇을 어떻게 측정하기로 했는지, 어떤 발견이 흥미로웠는지**를 풀어봅니다.
 
 ## 한눈에 보는 결과
 
@@ -34,7 +34,7 @@ cover:
 - 나누어지는 곳은 **Extended 기능 폭**입니다. 선택 기능 13개 중 지원 개수가 **6개에서 13개까지** 벌어집니다. conformant 인증은 같아도 실제로 쓸 수 있는 기능은 두 배 넘게 차이 납니다.
 - rate-limit, 외부 인증, 본문 크기 제한 같은 **구현체 고유 기능**은 conformance 밖이라 등급에 넣지 않고 따로 비교했습니다. 여기서 구현체별 색깔이 가장 크게 알 수 있습니다.
 
-자세한 표는 GitHub의 [엄밀성 뷰](https://github.com/sysnet4admin/Research/blob/main/gateway-PoC/metrics/conformance-view/README_tables_ko.md)와 [출발점 뷰](https://github.com/sysnet4admin/Research/blob/main/gateway-PoC/metrics/migration-view/README_tables_ko.md)에 있습니다. 여기서부터는 **왜 이런 결과가 나왔는지**를 확인해보겠습니다.
+자세한 표는 GitHub의 [엄밀성 뷰](https://github.com/sysnet4admin/Research/blob/main/cloud-native/gateway-poc/metrics/conformance-view/README_tables_ko.md)와 [출발점 뷰](https://github.com/sysnet4admin/Research/blob/main/cloud-native/gateway-poc/metrics/migration-view/README_tables_ko.md)에 있습니다. 여기서부터는 **왜 이런 결과가 나왔는지**를 확인해보겠습니다.
 
 ## 작년과 가장 크게 바꾼 것: 단순 통과율에서 conformance 등급으로
 
@@ -139,4 +139,4 @@ conformance가 보지 않는 운영 지표도 함께 측정했습니다. **기�
 
 이번 재측정에서 가장 또렷해진 교훈은 2가지입니다. 첫 번째는 **conformant 인증은 출발선일 뿐**이라는 것, 두 번째는 **표준과 생태계가 빠르게 발전한다**는 것입니다. 작년 12월에 점수가 낮았던 구현체들이 반년 사이 전부 Core를 통과한 변화가, 순위표 한 줄보다 더 값진 발견이었습니다.
 
-측정 하네스, 채점 기준(rubric), 구현체별 설치 스크립트, ingress2gateway 변환 증거는 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC)에 있습니다. 이 시점의 발행본은 [`gateway/v1.4` 브랜치](https://github.com/sysnet4admin/Research/tree/gateway/v1.4)에 그대로 보존해 두었습니다.
+측정 하네스, 채점 기준(rubric), 구현체별 설치 스크립트, ingress2gateway 변환 증거는 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc)에 있습니다. 이 시점의 발행본은 [`gateway/v1.4` 브랜치](https://github.com/sysnet4admin/Research/tree/gateway/v1.4)에 그대로 보존해 두었습니다.

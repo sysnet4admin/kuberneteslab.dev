@@ -41,14 +41,14 @@ So I measured it: Calico Open Source, Cilium, Flannel, Antrea, and
 kube-router, split into 14 configurations, measured unattended for 9 days
 and then extended with an extra round and a re-measurement, for 73 valid
 measurement runs. All numbers and the reproduction harness are in
-the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark).
+the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark).
 
 {{< note title="[Update] October 6, 2026" >}}
 After this post went out, I checked a few things and corrected several places. First, I checked which metric the eBPF map memory shows up in, and it differs by CNI. Cilium's maps are charged to the cilium-agent container, so they are already inside that container's working set, while Calico eBPF's maps are charged at the pod level, outside the calico-node container. I checked three Cilium configurations (default, KPR, netkit) and the Calico eBPF configuration once each on kernel 6.8, and because `kubectl top` shows the sum of container working sets, Cilium's maps appear in it while Calico eBPF's maps did not. So I corrected the parts that said eBPF maps never show up in kubectl top, and the scatter plot. The earlier figure added the maps a second time for the four Cilium configurations and placed them 412 to 712MiB further right. Because the maps land in different places, the conclusion of finding 4 changed as well. Separately, I corrected the wording about Calico issue #5418 and the description of the measurement period to match the source and the records.
 {{< /note >}}
 
 {{< note title="[Update] October 19, 2026" >}}
-After publication I found the cause of the kube-router behavior covered in finding 3 and reported it upstream, and the fix PR the maintainer opened was merged on October 11, 2026. Reflecting this, finding 3 now adds the cause and a September re-measurement in which I changed only that call, and the scatter plot shows that measurement as a hollow point. The detailed numbers are in the README of the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark).
+After publication I found the cause of the kube-router behavior covered in finding 3 and reported it upstream, and the fix PR the maintainer opened was merged on October 11, 2026. Reflecting this, finding 3 now adds the cause and a September re-measurement in which I changed only that call, and the scatter plot shows that measurement as a hollow point. The detailed numbers are in the README of the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark).
 {{< /note >}}
 
 ## What I measured, and how
@@ -226,6 +226,6 @@ share without changing your CNI at all, just by switching its mode.
 
 The full 14-configuration tables, per-component numbers, and the reproduction
 harness are in the
-[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cni-benchmark).
+[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cloud-native/cni-benchmark).
 If you reproduce this in a different environment, I would be very glad to
 hear what you find.

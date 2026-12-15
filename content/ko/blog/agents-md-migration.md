@@ -22,7 +22,7 @@ AI 코딩 에이전트를 쓰는 팀이라면 저장소 루트에 이런 파일�
 
 그런데 Claude Code는 아직 AGENTS.md를 바로 읽지 못합니다([issue #34235](https://github.com/anthropics/claude-code/issues/34235)). 옮기려면 우회 방법이 필요합니다. `CLAUDE.md`에 `@AGENTS.md` import 한 줄만 남기거나, `CLAUDE.md`를 `AGENTS.md`를 가리키는 심볼릭 링크로 바꾸는 것입니다.
 
-여기서 걱정이 생깁니다. 컨텍스트 파일은 에이전트 세션마다 로드됩니다. 우회하는 과정에서 비용이 조금이라도 늘어난다면, 그 비용은 세션을 돌릴 때마다 쌓입니다. Princeton의 [측정 연구](https://arxiv.org/abs/2601.20404)는 AGENTS.md를 네이티브로 읽는 Codex만 다뤘고 import나 심볼릭 링크 경로를 측정한 데이터는 없었습니다. 그래서 직접 측정해 봤습니다. 결과 수치 그리고 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration)에 있습니다.
+여기서 걱정이 생깁니다. 컨텍스트 파일은 에이전트 세션마다 로드됩니다. 우회하는 과정에서 비용이 조금이라도 늘어난다면, 그 비용은 세션을 돌릴 때마다 쌓입니다. Princeton의 [측정 연구](https://arxiv.org/abs/2601.20404)는 AGENTS.md를 네이티브로 읽는 Codex만 다뤘고 import나 심볼릭 링크 경로를 측정한 데이터는 없었습니다. 그래서 직접 측정해 봤습니다. 결과 수치 그리고 재현 방법은 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)에 있습니다.
 
 ## 무엇을 어떻게 측정했나
 
@@ -54,7 +54,7 @@ AI 코딩 에이전트를 쓰는 팀이라면 저장소 루트에 이런 파일�
 
 어느 모델에서도 B가 심볼릭 링크(C)보다 일관되게 높지 않습니다. 4개 모델에서는 import가 1~4% 낮았고 Sonnet 5에서는 +4.9%였지만 같은 회차에서 심볼릭 링크도 +4.6%였습니다. 심볼릭 링크는 OS가 링크만 풀어 주는, native와 달라질 수 없는 대조군입니다. 대조군과 함께 달라지는 편차는 전달 비용이 아니라 실행 편차입니다.
 
-wall time은 차이가 커 보이지만 일관된 경향이 없습니다. 어떤 모델에서는 B가 빠르고 어떤 모델에서는 느리며 시간 차이가 가장 큰 경우에도 토큰 차이는 거의 없습니다. 전달 방식에서 온 오버헤드라면 결과가 한쪽으로 치우쳐야 합니다. 그렇지 않다는 것은, 이 변동이 에이전트가 매번 조금씩 다르게 문제를 풀어서 생겼다는 뜻입니다. 모델별 수치는 [README 결과 섹션](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration)에 있습니다.
+wall time은 차이가 커 보이지만 일관된 경향이 없습니다. 어떤 모델에서는 B가 빠르고 어떤 모델에서는 느리며 시간 차이가 가장 큰 경우에도 토큰 차이는 거의 없습니다. 전달 방식에서 온 오버헤드라면 결과가 한쪽으로 치우쳐야 합니다. 그렇지 않다는 것은, 이 변동이 에이전트가 매번 조금씩 다르게 문제를 풀어서 생겼다는 뜻입니다. 모델별 수치는 [README 결과 섹션](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)에 있습니다.
 
 ## 왜 이런 결과가 나올까
 
@@ -70,4 +70,4 @@ AGENTS.md를 정본으로 두고 `CLAUDE.md`는 `@AGENTS.md` 한 줄로 줄여�
 
 ## 마치며
 
-마이그레이션을 미루게 되는 이유는 대부분 "느려지면 어떡하지" 같은 막연한 걱정입니다. 이런 걱정은 직접 확인해 보기 전에는 사라지지 않습니다. 그래서 확인해 봤고 Haiku부터 Fable까지, Sonnet은 두 세대에 걸쳐 어느 구성에서도 페널티가 없었습니다. 측정 하네스와 클러스터 구성, 집계 스크립트는 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agents-md-migration)에 있으니, 자기 프로젝트의 컨텍스트 파일로 같은 비교를 돌려볼 수 있습니다.
+마이그레이션을 미루게 되는 이유는 대부분 "느려지면 어떡하지" 같은 막연한 걱정입니다. 이런 걱정은 직접 확인해 보기 전에는 사라지지 않습니다. 그래서 확인해 봤고 Haiku부터 Fable까지, Sonnet은 두 세대에 걸쳐 어느 구성에서도 페널티가 없었습니다. 측정 하네스와 클러스터 구성, 집계 스크립트는 모두 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)에 있으니, 자기 프로젝트의 컨텍스트 파일로 같은 비교를 돌려볼 수 있습니다.

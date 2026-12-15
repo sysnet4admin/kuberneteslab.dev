@@ -20,7 +20,7 @@ In March 2026, Ingress NGINX reached end of support. With the most widely used I
 
 I took a first pass at that answer last year, running 7 implementations through 17 tests over 100 rounds and assigning A/F grades. But that scoring method had a structural flaw (an unsupported feature never cost any points). Implementation versions and the Gateway API standard have also moved on since. So this time, instead of simply running it again, I **rebuilt the scoring model around the official conformance framework** and started over on Gateway API v1.4. The conclusions changed quite a bit: the implementations that scored low last year are in a different position now.
 
-The full numbers and reproduction steps live in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC). This post walks through **what I decided to measure and how, and which findings were interesting.**
+The full numbers and reproduction steps live in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc). This post walks through **what I decided to measure and how, and which findings were interesting.**
 
 ## The Results at a Glance
 
@@ -32,7 +32,7 @@ First, a word on "conformant." In the Ingress era, behavior varied from one impl
 - Where they diverge is **Extended feature breadth.** Of the 13 optional features, the number supported ranges from **6 to 13**. The conformance badge is the same, yet the features you can actually use differ by more than double.
 - **Implementation-specific features** like rate limiting, external auth, and request body size limits sit outside conformance, so I left them out of the grade and compared them separately. This is where each implementation's character shows most.
 
-The detailed tables are in the GitHub [rigor view](https://github.com/sysnet4admin/Research/blob/main/gateway-PoC/metrics/conformance-view/README_tables.md) and [starting-point view](https://github.com/sysnet4admin/Research/blob/main/gateway-PoC/metrics/migration-view/README_tables.md). From here, let's look at **why these results came out the way they did.**
+The detailed tables are in the GitHub [rigor view](https://github.com/sysnet4admin/Research/blob/main/cloud-native/gateway-poc/metrics/conformance-view/README_tables.md) and [starting-point view](https://github.com/sysnet4admin/Research/blob/main/cloud-native/gateway-poc/metrics/migration-view/README_tables.md). From here, let's look at **why these results came out the way they did.**
 
 ## The Biggest Change from Last Year: From a Single Pass Rate to Conformance Tiers
 
@@ -137,4 +137,4 @@ One more thing. **The Gateway API version each implementation supports differs.*
 
 The two lessons that came into sharpest focus in this re-measurement are these: one, that **conformance is only the starting line**, and two, that **the standard and the ecosystem evolve fast.** That the implementations which scored low last December all passed Core within half a year was a more valuable finding than any single line of a ranking table.
 
-The measurement harness, scoring rubric, per-implementation install scripts, and ingress2gateway conversion evidence are all in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/gateway-PoC). The edition at this point in time is preserved as-is on the [`gateway/v1.4` branch](https://github.com/sysnet4admin/Research/tree/gateway/v1.4).
+The measurement harness, scoring rubric, per-implementation install scripts, and ingress2gateway conversion evidence are all in the [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/cloud-native/gateway-poc). The edition at this point in time is preserved as-is on the [`gateway/v1.4` branch](https://github.com/sysnet4admin/Research/tree/gateway/v1.4).

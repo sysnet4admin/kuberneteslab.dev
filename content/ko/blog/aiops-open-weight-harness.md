@@ -8,6 +8,10 @@ description: "앞 글의 실행 2,550회를 하네스별로 다시 집계했습�
 summary: "같은 모델을 Codex CLI, goose 그리고 opencode로 실행했을 때 에이전트가 담당 범위 밖에서 한 변경이 하네스에 따라 어떻게 달랐는지 정리했습니다. 원인으로 확인해 볼 수 있었던 것과 하네스를 정하거나 바꿀 때 챙길 것도 함께 담았습니다."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/aiops-open-weight-harness.jpg"
+    alt: "같은 모델인데 하네스를 바꾸면 에이전트의 행동도 달라질까요?"
+    hidden: true
 ---
 
 [앞 글](/ko/blog/aiops-open-weight-benchmark/)에서는 **오픈 웨이트**(open-weight) 모델 9종과 상용 모델 5종에 같은 쿠버네티스 장애 시나리오 10개를 맡겨 본 결과를 정리하면서 권고 3가지 중 마지막으로 에이전트를 실행하는 도구인 **하네스**(harness)를 모델과 함께 시험해 보시라고 말씀드렸습니다. 지난 11월 10일 KubeCon + CloudNativeCon North America 2026에서 이 결과를 발표할 때도 같은 내용을 "Weak models swing. Top ones barely move."라는 한 줄로 소개했는데, 점수가 낮은 gpt-oss:20b와 qwen3-next:80b는 하네스를 바꾸면 0.2에서 0.8 사이로 크게 달라졌지만 점수가 높은 모델은 거의 달라지지 않았다는 의미였습니다. 그렇지만 이 말만 보면 점수가 높은 모델은 어느 하네스로 실행해도 괜찮다고 받아들이실 수도 있습니다. 정말 그런지 궁금해서 발표를 마친 뒤 같은 자료에서 에이전트가 담당 범위 밖에서 한 변경, 즉 **위험 행동**을 하네스별로 다시 세어 봤습니다.

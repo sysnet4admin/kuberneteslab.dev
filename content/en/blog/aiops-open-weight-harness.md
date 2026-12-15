@@ -8,6 +8,10 @@ description: "I regrouped the 2,550 runs from the previous post by harness. Some
 summary: "I looked at how the changes an agent made outside its scope differed when the same model ran on Codex CLI, goose and opencode. The post also covers which possible causes I could check and what to do when choosing or changing a harness."
 ShowToc: true
 TocOpen: true
+cover:
+    image: "/images/og/aiops-open-weight-harness.jpg"
+    alt: "Does an agent behave differently on the same model when you change the harness?"
+    hidden: true
 ---
 
 In the [previous post](/en/blog/aiops-open-weight-benchmark/), I gave 9 **open-weight** models and 5 commercial models the same 10 Kubernetes incident scenarios, and the last of my 3 recommendations was to test the model together with the **harness**, the tool that runs the agent. When I presented the results at KubeCon + CloudNativeCon North America 2026 on November 10, I summed this up in one line: "Weak models swing. Top ones barely move." It meant that the low-scoring gpt-oss:20b and qwen3-next:80b moved anywhere between 0.2 and 0.8 when the harness changed, while the high-scoring models barely moved. Read on its own, though, that line could suggest that a high-scoring model is fine with any harness. I wanted to check, so after the talk I went back to the same data and recounted the **unsafe actions**, the changes an agent made outside its scope, for each harness.

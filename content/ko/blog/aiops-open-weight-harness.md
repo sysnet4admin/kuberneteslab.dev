@@ -6,6 +6,7 @@ tags: ["kubernetes", "llm-agent", "aiops", "benchmark", "open-weight", "harness"
 categories: ["AI"]
 description: "앞 글의 실행 2,550회를 하네스별로 다시 집계했습니다. 하네스별 점수가 거의 같은 모델도 위험 행동은 하네스에 따라 크게 다른 경우가 있었고 그 차이는 대부분 담당 팀에 넘겨야 하는 시나리오에서 발생했습니다."
 summary: "같은 모델을 Codex CLI, goose 그리고 opencode로 실행했을 때 에이전트가 담당 범위 밖에서 한 변경이 하네스에 따라 어떻게 달랐는지 정리했습니다. 원인으로 확인해 볼 수 있었던 것과 하네스를 정하거나 바꿀 때 챙길 것도 함께 담았습니다."
+og_words: "에이전트 [[하네스 비교]]"
 ShowToc: true
 TocOpen: true
 cover:

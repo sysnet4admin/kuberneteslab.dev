@@ -6,6 +6,7 @@ tags: ["kubernetes", "llm-agent", "aiops", "benchmark", "open-weight", "harness"
 categories: ["AI"]
 description: "I regrouped the 2,550 runs from the previous post by harness. Some models with nearly the same score on every harness made very different numbers of unsafe actions depending on the harness, and most of the difference came from scenarios where the agent had to hand the problem to another team."
 summary: "I looked at how the changes an agent made outside its scope differed when the same model ran on Codex CLI, goose and opencode. The post also covers which possible causes I could check and what to do when choosing or changing a harness."
+og_words: "Agent [[harness comparison]]"
 ShowToc: true
 TocOpen: true
 cover:

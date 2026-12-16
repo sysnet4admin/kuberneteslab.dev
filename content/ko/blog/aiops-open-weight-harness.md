@@ -146,4 +146,4 @@ cover:
 
 다만 하네스의 권한 설정이 준 영향은 이번 자료로 따로 확인할 수 없었고 이를 보려면 위험 행동이 많았던 모델로 같은 하네스에서 권한 설정만 달리해 다시 측정해야 합니다. 추가로 모델별, 하네스별 전체 표는 [GitHub 저장소의 README](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/aiops-open-weight-benchmark/README_ko.md) 9절에 정리되어 있으니 참고하시기 바랍니다.
 
-같은 자료에서 하네스에 따라 토큰 사용량도 크게 달랐는데, 이 부분은 goose를 중심으로 측정을 더해서 다음 글에서 정리해 보겠습니다.
+같은 자료에서 하네스에 따라 토큰 사용량도 크게 달랐는데, 이 부분은 goose를 중심으로 측정을 더해서 [다음 글](/ko/blog/harness-token-benchmark/)에 정리했습니다.

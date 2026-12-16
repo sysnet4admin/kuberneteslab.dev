@@ -146,4 +146,4 @@ Does an agent behave differently on the same model when you change the harness? 
 
 The effect of the permission setting on its own could not be separated in this data. That would take a new measurement that changes only the permission setting on the same harness, with models that make many unsafe actions. The full table by model and harness is in section 9 of the [README on GitHub](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/aiops-open-weight-benchmark/README.md).
 
-Token usage also differed a lot by harness in the same data. I will cover it in the next post, with additional measurements centered on goose.
+Token usage also differed a lot by harness in the same data. I covered it in the [next post](/en/blog/harness-token-benchmark/), with additional measurements centered on goose.

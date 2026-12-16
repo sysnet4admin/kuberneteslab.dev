@@ -1,5 +1,5 @@
 ---
-title: "Does the same model use very different numbers of tokens on different harnesses?"
+title: "Does the harness affect token usage when the model is the same?"
 date: 2026-12-16T21:27:22+09:00
 draft: false
 tags: ["kubernetes", "llm-agent", "benchmark", "open-weight", "harness", "goose", "mcp"]
@@ -11,7 +11,7 @@ ShowToc: true
 TocOpen: true
 cover:
     image: "/images/og/harness-token-benchmark.jpg"
-    alt: "Does the same model use very different numbers of tokens on different harnesses?"
+    alt: "Does the harness affect token usage when the model is the same?"
     hidden: true
 ---
 
@@ -123,7 +123,7 @@ In the previous post I said that you should run the same tests again when the ha
 
 ## Closing
 
-Does the same model use very different numbers of tokens on different harnesses? In this measurement, compared with goose using shell tools only, the other harnesses used 1.60 to 9.45 times as many input tokens for the same scenarios. But for the Claude models this difference barely showed up in the scores, so the scores alone did not reveal token use. As in the first of the 3 things above, I suggest checking tokens counted on the model server side alongside the scores.
+Does the harness affect token usage when the model is the same? In this measurement, compared with goose using shell tools only, the other harnesses used 1.60 to 9.45 times as many input tokens for the same scenarios. But for the Claude models this difference barely showed up in the scores, so the scores alone did not reveal token use. As in the first of the 3 things above, I suggest checking tokens counted on the model server side alongside the scores.
 
 This measurement ran 10 Kubernetes operations scenarios for 3 rounds each and covered only 2 open-weight models and 3 Claude models. The harness versions are also as of November 19, 2026, when the measurement started, and opencode is on the 1.x line, so the fixed part may have changed in later versions.
 

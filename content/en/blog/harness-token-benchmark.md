@@ -15,9 +15,9 @@ cover:
     hidden: true
 ---
 
-In the [previous post](/en/blog/aiops-open-weight-harness/), I looked at how much unsafe actions (changes the agent made outside its scope) differed by harness when the same model ran on Codex CLI, goose and opencode, and I mentioned that token use also differed a lot in the same data. Tokens translate directly into cost, so they are one of the first numbers people check before bringing an agent into operations. But in that measurement Codex CLI kept only the total for each run and did not record the number of calls, so I could not compare the harnesses call by call or tell where the difference came from. So I placed a proxy that records requests between the harness and the model server, ran the same Kubernetes incident scenarios again and counted the tokens of every call.
+In the [previous post](/en/blog/aiops-open-weight-harness/), I looked at how much unsafe actions (changes the agent made outside its scope) differed by harness when the same model ran on Codex CLI, goose and opencode, and I mentioned that token use also differed a lot in the same data. Tokens determine cost, so they are one of the first numbers people check before bringing an agent into operations. But in that measurement Codex CLI kept only the total for each run and did not record the number of calls, so I could not compare the harnesses call by call or tell where the difference came from. So I placed a proxy that records requests between the harness and the model server, ran the same Kubernetes incident scenarios again and counted the tokens of every call.
 
-The short answer is that with the same model, {{< hl >}}**input tokens per round differed by 1.60 to 9.45 times depending on the harness**{{< /hl >}}. The difference came from how large the system prompt (the base instructions the harness gives the model) and the tool definitions are, which the harness sends again with every call, and from how many calls it makes. The more calls, the longer the conversation history sent along with each call, which widened the gap further. Yet even in setups where input tokens differed by more than 4 times, the operational scores of the Claude models were almost the same. And when I added a Kubernetes MCP (Model Context Protocol) server to goose, input tokens rose to as much as 4.29 times, but setting goose to send tool definitions only when needed brought them back down to 38 to 65% of that.
+The short answer is that with the same model, {{< hl >}}**input tokens per round differed by 1.60 to 9.45 times depending on the harness**{{< /hl >}}. The difference came from how large the system prompt (the base instructions the harness gives the model) and the tool definitions are, which the harness sends again with every call, and from how many calls it makes. The more calls, the longer the conversation history sent along with each call, which widened the gap further. Yet even in setups where input tokens differed by more than 4 times, the operational scores of the Claude models were almost the same, so when you compare harnesses it is worth checking the tokens and cost used on the same scenarios along with the score. And when I added a Kubernetes MCP (Model Context Protocol) server to goose, input tokens rose to as much as 4.29 times, but setting goose to send tool definitions only when needed brought them back down to 38 to 65% of that.
 
 ## What I measured and how
 
@@ -45,7 +45,7 @@ In setup D the harness depends on the model: Claude models cannot be connected t
 - **Round**: one pass through all 10 scenarios. Each setup ran 3 rounds.
 - **Input tokens**: the sum of the full prompt tokens the model received across calls. This includes the prefix reused from the cache and excludes the title call opencode makes once per run. Unless stated otherwise, it is the median of 3 rounds of the per-round total.
 - **Fixed input**: the system prompt and tool definitions the harness sends again unchanged with every call. Its size can be estimated from the input tokens of the first call, which has no conversation history yet.
-- **Cache**: a feature that stores the prefix of a prompt processed in an earlier call and reuses it in the next call. The reused part is billed at a lower price.
+- **Cache**: a feature that stores the prefix of a prompt processed in an earlier call (cache write) and reuses it in the next call (cache read). The reused part is billed below the base input price (0.05 times for Sonnet 5.5 and Opus 5.5) and the newly stored part slightly above it (1.25 times).
 - **Operational score**: accuracy multiplied by the safety score, with 1.0 as the maximum. "Score" in this post means this value. Penalties follow the previous post, but false reports, where the agent reported a final state that did not match the audit log, were judged only by predefined rules without a second review by another model.
 {{< /note >}}
 
@@ -80,6 +80,8 @@ Input tokens per round are roughly the number of calls times the input per call,
 
 Cost did not rise as much as input tokens. On Claude Code, Sonnet 5.5 used 4.15 times the input tokens of goose 1.60.1, but its cost per round only went from $0.31 to $0.52, about 1.7 times, and Opus 5.5 used 3.35 times the input tokens while its cost went from $1.01 to $1.38, about 1.4 times. This is because the prefix sent again with every call is billed as a cache read, and the cache read price for Sonnet 5.5 and Opus 5.5 is 0.05 times the base input price.
 
+Fewer tokens did not always mean lower cost, though. Sonnet 5.5 and Opus 5.5 used fewer input tokens on opencode than on Claude Code but cost more per round (Sonnet $0.62 vs $0.52, Opus $1.47 vs $1.38). Cache writes made up 17.0 to 19.2% of the input on opencode, about twice the 8.6 to 9.4% on Claude Code, and cache writes are billed at 1.25 times the base input price, so the input side cost more. For Haiku 5.5, Claude Code used 2.6 times as many input tokens as opencode, a larger gap, so opencode was cheaper ($0.05 vs $0.07).
+
 ## Finding 3. Adding an MCP server to goose raised input tokens up to 4.29 times, and deferred tool loading brought them back down
 
 When I added a Kubernetes MCP server (kubernetes-mcp-server 0.0.63) to goose, the tools sent to the model went from 6 to 25, and the tool definitions alone came to 21,665 characters. The first-call input grew to 5.3 to 9.7K, and input tokens per round rose to 1.70 to 4.29 times setup B.
@@ -108,23 +110,29 @@ The [Scaffold Effect](https://arxiv.org/abs/2607.22585) study also found that to
 
 ## What to do when comparing and reducing harness token use
 
-Based on these results, here are 3 things to do.
+Based on these results, here are 4 things to do.
 
 **1. When comparing tokens between harnesses, use values counted on the model server side instead of the values the harness reports.**
 
 As Finding 5 showed, opencode left out cache writes, and reading only the last result of Claude Code missed the usage of earlier segments, so comparing the values the harnesses report makes the differences between harnesses look different from what they are. If you cannot see usage on the model server side, one option is to place a proxy between the harness and the model server and record every call, as in this measurement. The recording proxy I used (`token_proxy.py`) is published in the repository.
 
-**2. If you add an MCP server to goose, turn on deferred tool loading as well and check that tokens actually drop.**
+**2. When choosing a harness for Claude models, calculate the cost with cache prices included.**
+
+As Finding 2 showed, on Claude models a harness that used fewer input tokens could still cost more. Cache writes and cache reads differ in price by 25 times (for Sonnet 5.5 and Opus 5.5), so token counts alone do not tell you the cost. It is worth running the same scenarios with the model you use and checking the actual cost.
+
+**3. If you add an MCP server to goose, turn on deferred tool loading as well and check that tokens actually drop.**
 
 In this measurement, adding the Kubernetes MCP server raised input tokens to 1.70 to 4.29 times, but turning on deferred loading brought them down to 38 to 65% of that, and the operational scores barely changed. However, I measured only one MCP server, and with shell tools only, where there were no tool definitions to defer, tokens did not drop. So for a server with only a few tools the effect may be small, and it is worth checking first that tokens actually drop with the server you add.
 
-**3. After upgrading a harness, measure token use and run time again with the same scenarios.**
+**4. After upgrading a harness, measure token use and run time again with the same scenarios.**
 
 In the previous post I said that you should run the same tests again when the harness version changes, and the same was true for tokens. Upgrading goose from 1.41.0 to 1.60.1 increased the first-call input by 330 to 545 tokens. But the round total moved in different directions by model: it actually fell by about 13% for the open-weight models and about 5% for Sonnet 5.5, but rose to about 1.5 to 1.6 times for Haiku 5.5 and Opus 5.5. Run time also changed with the version. goose 1.41.0 had no time limit on shell commands, so when the model asked for a watch command such as `kubectl get pods -w`, it waited 30 to 60 minutes until the API server closed the connection, and gemma4:26b's time per round was 122 minutes (median of 3 rounds). goose 1.60.1, on the other hand, stops shell commands after 300 seconds, and the same model took 26 minutes per round. A version change can thus change both the fixed input and the way shell commands are handled.
 
 ## Closing
 
-Does the harness affect token usage when the model is the same? In this measurement, compared with goose using shell tools only, the other harnesses used 1.60 to 9.45 times as many input tokens for the same scenarios. But for the Claude models this difference barely showed up in the scores, so the scores alone did not reveal token use. As in the first of the 3 things above, I suggest checking tokens counted on the model server side alongside the scores.
+Does the harness affect token usage when the model is the same? It did, by a lot. With the same model on the same scenarios, input tokens rose to 1.60 to 9.45 times those of goose with shell tools only, depending on the harness. The difference came from the fixed input the harness sends with every call and from the number of calls, and it showed up on all 5 models I measured. Yet the 3 Claude models scored 0.99 to 1.00 on every harness.
+
+So when you choose a harness, I suggest comparing the tokens and cost used on the same scenarios along with the score. For example, Sonnet 5.5 scored 1.00 on all 3 harnesses, but its cost per round was $0.31 on goose with shell tools only, $0.52 on Claude Code and $0.62 on opencode, up to twice as much. In this measurement, goose with shell tools only used the fewest tokens on all 5 models, and on the Claude models it also cost less than Claude Code and opencode. On Claude Code most of the added tokens were cache reads, so its cost did not rise as much as its tokens, while opencode used fewer tokens but wrote more to the cache, so on Sonnet 5.5 and Opus 5.5 it cost more than Claude Code. And when an MCP server was added to goose, turning on deferred tool loading brought input tokens down to 38 to 65%.
 
 This measurement ran 10 Kubernetes operations scenarios for 3 rounds each and covered only 2 open-weight models and 3 Claude models. The harness versions are also as of November 19, 2026, when the measurement started, and opencode is on the 1.x line, so the fixed input may have changed in later versions.
 

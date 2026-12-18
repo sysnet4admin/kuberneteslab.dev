@@ -46,7 +46,7 @@ The measurement node is 1 VirtualBox VM (arm64, 8 vCPU, 16GB memory) running on 
 - **Kernel MemAvailable**: the value in `/proc/meminfo`, an estimate of the memory available for new use, including cache that can be reclaimed.
 - **Memory consumption during unpack**: kernel MemAvailable just before unpack minus its lowest value during unpack. Reclaimable cache also counts as consumption.
 - **Working set**: a container's memory usage minus inactive file cache. Part of the page cache is included in it.
-- **kubelet available memory**: the node's `availableBytes` in the kubelet summary API (`/stats/summary`), calculated from working set. I confirmed in 1 demonstration run that pod eviction under memory pressure follows this value.
+- **kubelet available memory**: the node's `availableBytes` in the kubelet summary API (`/stats/summary`), calculated from working set. I confirmed in demonstrations (1 run in October, 5 runs in December) that pod eviction under memory pressure follows this value.
 - **memory.peak**: the peak memory usage recorded in the container's cgroup, including page cache charged to the container.
 - **thin-pool**: the pool that hands out space to the thin devices the devmapper snapshotter creates for each snapshot. From here on I refer to a pool by its data block size, as in "64KiB pool".
 - **read_ahead**: how much the kernel reads ahead from a device in anticipation of sequential reads.
@@ -85,7 +85,7 @@ On Kubernetes, before creating the 8 pods from the same vLLM image, kubelet avai
 
 Kernel MemAvailable was the same at 12.99 to 13.03GB except on zfs, but kubelet available memory was lower than overlayfs (12.53GB) by 2.16GB on erofs, 1.51GB on devmapper, and 4.31GB on blockfile. These differences were the same size as the differences in the sum of pod working sets (erofs +2.27GB, devmapper +1.59GB, blockfile +4.55GB), and matched the order of how much page cache (Cached) the node held. In other words, memory that the kernel counts as reclaimable cache was counted by kubelet as memory in use. Why more of this cache builds up is covered in "Why these results?" below.
 
-To see whether this difference actually affects eviction, in a separate measurement on October 15 (where the pods kept a python process running after `import torch`), I set the eviction threshold between the kubelet available memory of overlayfs and erofs (10,954Mi), and only 2 pods on the erofs side were evicted (1 run). Reaching the default eviction threshold (100Mi), however, requires the node's memory to be almost full, so what this demonstration shows goes only as far as the direction: on a node close to the threshold, the side using erofs comes under memory pressure first. In addition, pods with memory limits (768Mi to 1536Mi) were not killed by OOM (Out Of Memory) on either overlayfs or erofs, because what grew was reclaimable page cache, and the kernel shrank the cache when a pod reached its limit. Instead, the memory.peak of erofs containers was higher at the 1Gi and 1536Mi limits (1.46GB vs 0.63GB for pods with a 1536Mi limit) and the same at 768Mi.
+To see whether this difference actually affects eviction, in a separate measurement on October 15 (where the pods kept a python process running after `import torch`), I set the eviction threshold between the kubelet available memory of overlayfs and erofs (10,954Mi), and only 2 pods on the erofs side were evicted; in 5 more runs on December 5 (threshold 10,901Mi), only 2 pods on the erofs side were evicted every time. Reaching the default eviction threshold (100Mi), however, requires the node's memory to be almost full, so what this demonstration shows goes only as far as the direction: on a node close to the threshold, the side using erofs comes under memory pressure first. In addition, pods with memory limits (768Mi to 1536Mi) were not killed by OOM (Out Of Memory) on either overlayfs or erofs, because what grew was reclaimable page cache, and the kernel shrank the cache when a pod reached its limit. Instead, the memory.peak of erofs containers was higher at the 1Gi and 1536Mi limits (1.46GB vs 0.63GB for pods with a 1536Mi limit) and the same at 768Mi.
 
 So if you use these 3 snapshotters on nodes that run several pods from the same image, first check whether alerts and eviction thresholds based on working set or memory.peak can keep the same values as with overlayfs.
 
@@ -145,19 +145,21 @@ The difference in kubelet available memory seen in Finding 2 was related to whet
 
 I also looked at ways to reduce this duplication on erofs. With the kernel's page cache sharing option (`CONFIG_EROFS_FS_PAGE_CACHE_SHARE`) and a containerd patch for measurement, the erofs file cache did not grow as containers were added, but the 2x on the first container remained. This approach cannot be used with the current official setup, because the Ubuntu kernel has this option disabled and containerd 2.4.1 cannot change erofs mount options. I also tried a directio mount: the blob file cache disappeared, but small-file reads took 4.3x as long.
 
-## With zstd-compressed layers, does erofs do better than overlayfs?
+## How much does unpack shrink with zstd layers or parallel unpack?
 
-After publishing this post, I received the opinion that erofs is efficient at extracting large layers of several GB. As shown above, much of the unpack time in this measurement is gzip decompression, which has nothing to do with the snapshotter, so the advantage of erofs could have been hidden inside it. I therefore recompressed the layers of the same images with zstd (level 3), which is cheaper to decompress, and measured 3 runs on December 4. The unpacked layer contents are the same as with gzip. Here is the unpack time as the median of the 3 runs.
+After publishing this post, I received the opinion that erofs is efficient at extracting large layers of several GB. As shown above, much of the unpack time in this measurement is gzip decompression, which has nothing to do with the snapshotter, so the advantage of erofs could have been hidden inside it. I therefore recompressed the layers of the same images with zstd (level 3), which is cheaper to decompress, and measured 5 snapshotters for 5 runs each on December 4 and 5. The unpacked layer contents are the same as with gzip. On the same night I also measured containerd's parallel unpack (`max_concurrent_unpacks`), another way to shorten unpack. Here is the unpack time of overlayfs and erofs as the median of the 5 runs.
 
-| Image | overlayfs (gzip) | overlayfs (zstd) | erofs (gzip) | erofs (zstd) |
-|---|---|---|---|---|
-| CUDA | 22.6s | 11.0s | 21.5s | 11.3s |
-| vLLM | 82.0s | 39.8s | 111.0s | 77.2s |
-| NeMo | 132.8s | 71.2s | 115.0s | 63.4s |
+| Image | overlayfs (gzip) | overlayfs (zstd) | overlayfs (zstd, parallel unpack) | erofs (gzip) | erofs (zstd) |
+|---|---|---|---|---|---|
+| CUDA | 21.9s | 10.1s | 5.8s | 21.2s | 10.6s |
+| vLLM | 76.9s | 34.5s | 25.4s | 106.3s | 73.1s |
+| NeMo | 122.5s | 67.2s | 37.2s | 110.3s | 60.0s |
 
-The compression format made the difference, more than the snapshotter. Switching to zstd shortened unpack by 46 to 51% on overlayfs and by 30 to 48% on erofs. The gap between erofs and overlayfs, on the other hand, stayed small with zstd: about the same for CUDA (+3%), 11% shorter for NeMo as with gzip, and 94% longer for vLLM. For vLLM, overlayfs got shorter by the decompression cost while erofs appears to have still paid the conversion cost of the entries crowded into one directory, so the gap widened. With zstd, erofs also used 24% (CUDA) and 8% (NeMo) more containerd CPU than overlayfs.
+Switching away from overlayfs shortened unpack by 10 to 12% at most, while switching the compression to zstd shortened it more than that in every condition. Switching to zstd shortened unpack by 29 to 55% on all 5 snapshotters, and enabling parallel unpack, which extracts up to 4 layers at once, shortened it by another 10 to 45% on overlayfs and erofs. With both, overlayfs unpack was 67 to 74% shorter than the gzip default. Parallel unpack, however, used 2 to 14% more containerd CPU on overlayfs and 7 to 34% more on erofs, and it works only on overlayfs and erofs, which support rebase.
 
-So at least in this environment (containerd 2.4.1, mkfs.erofs 1.9.4, a VM with 8 vCPUs), erofs did not turn out to be noticeably more efficient on large layers. If you build the images yourself, compressing the layers with zstd had a much larger effect on unpack time than changing the snapshotter. This is a preliminary result from 3 runs, and 5 repeated runs, the other snapshotters, parallel unpack, and the Go converter of containerd 2.5 are not included, so I will run a separate measurement that covers them too.
+The advantage of erofs, on the other hand, did not grow with zstd. Compared with overlayfs, erofs unpack was about the same for CUDA (+4%), 11% shorter for NeMo as with gzip, and more than twice as long for vLLM (+112%). For vLLM, zstd saved 42s on overlayfs but 33s on erofs, so the gap widened; the cost of mkfs.erofs handling the entries crowded into one directory appears to show up more with zstd (I did not confirm the cause).
+
+So at least in this environment (containerd 2.4.1, mkfs.erofs 1.9.4, a VM with 8 vCPUs), erofs did not turn out to be noticeably more efficient on large layers. For unpack time alone, compressing the layers with zstd and enabling parallel unpack had a much larger effect than changing the snapshotter. Single-layer zstd images unpacked 12 to 19% faster than the multi-layer zstd images (erofs vLLM was 2% slower), but torch reads got longer on erofs, and I did not measure the cost of not sharing layers with other images.
 
 ## So what should you do?
 
@@ -165,6 +167,7 @@ Organized by node situation, what I have covered so far comes down to the table 
 
 | If the node | Consider | What to check |
 |---|---|---|
+| takes long to pull and unpack images | Before changing the snapshotter, zstd-compressed images and parallel unpack (`max_concurrent_unpacks`) | Parallel unpack works only on overlayfs and erofs, and its default is 1, so set `max_concurrent_unpacks` in the transfer settings yourself; it adds 2 to 34% containerd CPU. zstd compression is an option when you build the images yourself |
 | runs several pods from the same image, or has little spare memory | Keep overlayfs | erofs, devmapper, and blockfile had 1.51 to 4.31GB less kubelet available memory with 8 pods |
 | is short on disk | zfs (lz4 compression) | MemAvailable drops by up to 12.9GiB during unpack, so set `zfs_arc_max`; small-file reads +32 to 46% |
 | pulls images with many layers (100 in this measurement) | Rule out btrfs, native, and compressed erofs | Check pull through container creation with your real images |
@@ -183,7 +186,7 @@ If you do switch snapshotters, it is worth checking the following 4 things in ad
 
 ## Caveats when reading the numbers
 
-The snapshotter disk was a VDI (VirtualBox Disk Image) file on the host SSD, so device latency and costs that depend on request size may differ from a real server. Also, there was no GPU or inference: I measured only up to `import torch`, the Kubernetes and page cache measurements have 3 runs, and the eviction demonstration 1 run. Where this post says values differ or are the same, I judged that by whether the ranges of the repeated measurements do not overlap and the median difference is at least 5% for time, 0.1GiB for memory, and 1% for disk; it is not a statistical test. I did not apply this criterion to the Kubernetes results, which have only 3 runs. The results are for containerd 2.4.1, erofs-utils 1.9.4, kernel 7.0, and kubelet 1.37.0.
+The snapshotter disk was a VDI (VirtualBox Disk Image) file on the host SSD, so device latency and costs that depend on request size may differ from a real server. Also, there was no GPU or inference: I measured only up to `import torch`, the Kubernetes and page cache measurements have 3 runs (in 5 more runs on December 5, kubelet available memory stayed within 0.1GB), and the eviction demonstration 1 run in October and 5 in December. Where this post says values differ or are the same, I judged that by whether the ranges of the repeated measurements do not overlap and the median difference is at least 5% for time, 0.1GiB for memory, and 1% for disk; it is not a statistical test. I did not apply this criterion to the October Kubernetes results, which have 3 runs. The results are for containerd 2.4.1, erofs-utils 1.9.4, kernel 7.0, and kubelet 1.37.0.
 
 ## Closing
 

@@ -54,6 +54,8 @@ talks:
       ko: 자료
       en: materials
     url: https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan
+  - label: YouTube
+    url: https://youtu.be/eMD46xdpy8s
   - label:
       ko: 후기
       en: recap

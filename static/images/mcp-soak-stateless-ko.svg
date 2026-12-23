@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif" role="img" aria-label="2025-06-18 스펙의 클라이언트가 도구를 1번 호출했을 때 백엔드가 받는 요청">
+<title>2025-06-18 스펙의 클라이언트가 도구를 1번 호출했을 때 백엔드가 받는 요청</title>
+<rect width="900" height="392" fill="#ffffff"/>
+<text x="24" y="32" font-size="16" fill="#1f2328" text-anchor="start" font-weight="600">2025-06-18 스펙의 클라이언트가 도구를 1번 호출했을 때 백엔드가 받는 요청</text>
+<rect x="16" y="56" width="868" height="96" rx="6" fill="#ffffff" stroke="#d8dee4"/>
+<text x="32" y="80" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="600">Stateful 모드(기본값)</text>
+<text x="868" y="80" font-size="13.5" fill="#1f2328" text-anchor="end" font-weight="600">요청 1건</text>
+<rect x="32" y="96" width="130" height="42" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="97.0" y="121.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">클라이언트</text>
+<rect x="330" y="96" width="150" height="42" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="405.0" y="121.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">agentgateway</text>
+<rect x="738" y="96" width="130" height="42" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="803.0" y="121.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">MCP 서버</text>
+<line x1="162" y1="123.0" x2="323" y2="123.0" stroke="#0969da" stroke-width="1.6"/><path d="M330 123.0 l-9 -4.5 v9 z" fill="#0969da"/><text x="246.0" y="116.0" font-size="11.5" fill="#0969da" text-anchor="middle" font-weight="normal">tools/call</text>
+<line x1="480" y1="123.0" x2="731" y2="123.0" stroke="#0969da" stroke-width="1.6"/><path d="M738 123.0 l-9 -4.5 v9 z" fill="#0969da"/><text x="609.0" y="116.0" font-size="11.5" fill="#0969da" text-anchor="middle" font-weight="normal">tools/call</text>
+<rect x="16" y="166" width="868" height="186" rx="6" fill="#ffffff" stroke="#d8dee4"/>
+<text x="32" y="190" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="600">Stateless 모드</text>
+<text x="868" y="190" font-size="13.5" fill="#cf222e" text-anchor="end" font-weight="600">요청 4건</text>
+<rect x="32" y="206" width="130" height="132" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="97.0" y="276.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">클라이언트</text>
+<rect x="330" y="206" width="150" height="132" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="405.0" y="276.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">agentgateway</text>
+<rect x="738" y="206" width="130" height="132" rx="6" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="803.0" y="276.0" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="600">MCP 서버</text>
+<line x1="162" y1="278.0" x2="323" y2="278.0" stroke="#0969da" stroke-width="1.6"/><path d="M330 278.0 l-9 -4.5 v9 z" fill="#0969da"/><text x="246.0" y="271.0" font-size="11.5" fill="#0969da" text-anchor="middle" font-weight="normal">tools/call</text>
+<line x1="480" y1="230" x2="731" y2="230" stroke="#59636e" stroke-width="1.6"/><path d="M738 230 l-9 -4.5 v9 z" fill="#59636e"/><text x="609.0" y="223" font-size="11.5" fill="#59636e" text-anchor="middle" font-weight="normal">initialize</text>
+<line x1="480" y1="262" x2="731" y2="262" stroke="#59636e" stroke-width="1.6"/><path d="M738 262 l-9 -4.5 v9 z" fill="#59636e"/><text x="609.0" y="255" font-size="11.5" fill="#59636e" text-anchor="middle" font-weight="normal">notifications/initialized</text>
+<line x1="480" y1="294" x2="731" y2="294" stroke="#0969da" stroke-width="1.6"/><path d="M738 294 l-9 -4.5 v9 z" fill="#0969da"/><text x="609.0" y="287" font-size="11.5" fill="#0969da" text-anchor="middle" font-weight="normal">tools/call</text>
+<line x1="480" y1="326" x2="731" y2="326" stroke="#59636e" stroke-width="1.6"/><path d="M738 326 l-9 -4.5 v9 z" fill="#59636e"/><text x="609.0" y="319" font-size="11.5" fill="#59636e" text-anchor="middle" font-weight="normal">DELETE</text>
+<text x="24" y="376" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">세션 ID를 주는 MCP 서버의 결과입니다. 2026-07-28 스펙의 클라이언트가 보낸 호출은 모드와 관계없이 요청 1건입니다.</text>
+</svg>

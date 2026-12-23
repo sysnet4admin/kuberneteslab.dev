@@ -26,7 +26,7 @@ same thing as a Kubernetes Gateway API resource, so please keep the two apart
 while reading.
 
 {{< note title="[Update] October 6, 2026" >}}
-Since this post went out, agentgateway v1.6.0 has been released, and running the policy tests from the body again showed two things have changed. First, when a guardrail server denies a tools/call, the HTTP 200 and the reason text stay the same and only where the reason sits has moved, from a JSON-RPC error (-32001) to a tool result with `isError: true` (PR #3526). This holds for requests sent with protocol header 2026-07-28, and I did not measure how clients handle this result. Second, PR #3301, which the body describes as not yet in a release, is included in v1.6.0, so an argument condition can now be attached as a route authorization policy on a release build, and I confirmed on a real Kubernetes MCP server that it blocks only pod deletion in the prod namespace with 403 while allowing deletion in the dev namespace. The measurements in the body are left as they were on v1.5.0, and the details are recorded in [the v1.6.0 section of the README](https://github.com/sysnet4admin/Research/blob/main/agentgateway-study/README.md#v160-release-measured-2026-10-06).
+Since this post went out, agentgateway v1.6.0 has been released, and running the policy tests from the body again showed two things have changed. First, when a guardrail server denies a tools/call, the HTTP 200 and the reason text stay the same and only where the reason sits has moved, from a JSON-RPC error (-32001) to a tool result with `isError: true` (PR #3526). This holds for requests sent with protocol header 2026-07-28, and I did not measure how clients handle this result. Second, PR #3301, which the body describes as not yet in a release, is included in v1.6.0, so an argument condition can now be attached as a route authorization policy on a release build, and I confirmed on a real Kubernetes MCP server that it blocks only pod deletion in the prod namespace with 403 while allowing deletion in the dev namespace. The measurements in the body are left as they were on v1.5.0, and the details are recorded in [the v1.6.0 section of the README](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/agentgateway-study/README.md#v160-release-measured-2026-10-06).
 {{< /note >}}
 
 It is worth settling what agentgateway is before going on. It is an open-source
@@ -79,7 +79,7 @@ reading from the v1.4.1 round had to be withdrawn, and that story is in the cost
 section. These are virtual-machine numbers, so please read them as relative
 comparisons between conditions rather than absolute values. Everything below
 can be reproduced with the harness in the
-[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study).
+[GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study).
 
 ## What a tool-name allowlist blocks, and what it hides
 
@@ -307,7 +307,7 @@ mixed-format card is what the official Python SDK emits by default, so if you
 run A2A agents behind the gateway, fetch the card through the gateway once and
 read the addresses it actually carries. The details are recorded in the
 repository's
-[A2A section](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study/a2a).
+[A2A section](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study/a2a).
 
 ## A checklist for after you turn a policy on
 

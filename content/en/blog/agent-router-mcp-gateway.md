@@ -376,5 +376,5 @@ throughput to 805 requests per second.
 The manifests, harnesses, condition definitions and raw data are in the
 [GitHub repository](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agent-router-study).
 The other MCP gateway under the same foundation, measured earlier with the same frame, is in
-[agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study).
+[agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study).
 If you reproduce this in a different environment, I would be glad to hear what you find.

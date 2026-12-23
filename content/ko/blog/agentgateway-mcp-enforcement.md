@@ -25,7 +25,7 @@ MCP(Model Context Protocol) 서버가 하나둘 늘어나면 자연스럽게 앞
 바랍니다.
 
 {{< note title="[갱신] 2026년 10월 6일" >}}
-이 글을 발행한 뒤에 agentgateway v1.6.0이 정식으로 나와서 본문에서 진행한 정책 테스트를 다시 해 보니 2가지가 달라졌습니다. 우선 가드레일 서버가 tools/call을 거부하면 HTTP 200과 사유 문구는 그대로이고 사유가 담기는 자리만 JSON-RPC 오류(-32001)에서 `isError: true`가 붙은 도구 결과로 바뀌었습니다(PR #3526). 이 결과는 프로토콜 헤더 2026-07-28을 보낸 조건이고 클라이언트가 이 결과를 어떻게 처리하는지는 측정하지 않았습니다. 그리고 본문에서 아직 릴리스에 포함되지 않았다고 쓴 PR #3301이 v1.6.0에 포함되면서 정식 버전에서도 인자 조건을 라우트 인가 정책으로 걸 수 있게 되었고 실제 쿠버네티스 MCP 서버에서 prod 네임스페이스의 파드 삭제만 403으로 막고 dev 네임스페이스의 삭제는 허용하는 것도 확인했습니다. 본문의 측정 결과는 v1.5.0 기준으로 그대로 두었고 보다 상세한 내용은 [README의 v1.6.0 절](https://github.com/sysnet4admin/Research/blob/main/agentgateway-study/README_ko.md#정식-v160-2026-10-06-측정)에 기록되어 있으니 참고하시기 바랍니다.
+이 글을 발행한 뒤에 agentgateway v1.6.0이 정식으로 나와서 본문에서 진행한 정책 테스트를 다시 해 보니 2가지가 달라졌습니다. 우선 가드레일 서버가 tools/call을 거부하면 HTTP 200과 사유 문구는 그대로이고 사유가 담기는 자리만 JSON-RPC 오류(-32001)에서 `isError: true`가 붙은 도구 결과로 바뀌었습니다(PR #3526). 이 결과는 프로토콜 헤더 2026-07-28을 보낸 조건이고 클라이언트가 이 결과를 어떻게 처리하는지는 측정하지 않았습니다. 그리고 본문에서 아직 릴리스에 포함되지 않았다고 쓴 PR #3301이 v1.6.0에 포함되면서 정식 버전에서도 인자 조건을 라우트 인가 정책으로 걸 수 있게 되었고 실제 쿠버네티스 MCP 서버에서 prod 네임스페이스의 파드 삭제만 403으로 막고 dev 네임스페이스의 삭제는 허용하는 것도 확인했습니다. 본문의 측정 결과는 v1.5.0 기준으로 그대로 두었고 보다 상세한 내용은 [README의 v1.6.0 절](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/agentgateway-study/README_ko.md#정식-v160-2026-10-06-측정)에 기록되어 있으니 참고하시기 바랍니다.
 {{< /note >}}
 
 agentgateway가 어떤 프로젝트인지 먼저 정리하고 넘어가는 게 좋겠습니다. 에이전트가
@@ -73,7 +73,7 @@ v1.4.1로 재서 8월에 공개했고 v1.5.0이 나오면서 새 클러스터에
 그 과정에서 v1.4.1 때 내렸던 해석 1개를 거두게 되었는데 그 이야기는 비용 절에서
 하겠습니다. 가상 환경 수치라 절대값보다는 조건 간 상대 비교로 읽어 주시기
 바라며 아래 내용은 모두
-[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study)의
+[GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study)의
 하네스로 재현할 수 있습니다.
 
 ## 도구 이름 화이트리스트가 막는 것과 감추는 것
@@ -276,7 +276,7 @@ JSON-RPC 오류 코드를 액세스 로그에 남기는 것 두 가지이고 누
 서버로 확인했으니, A2A 에이전트를 게이트웨이 뒤에 두시는 분들은 게이트웨이
 경유로 카드를 조회해서 카드에 실제로 실려 나가는 주소를 한 번 읽어 보시기
 바랍니다. 보다 상세한 내용은 저장소의
-[A2A 절](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study/a2a)에
+[A2A 절](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study/a2a)에
 기록되어 있으니 참고하시기 바랍니다.
 
 ## 정책을 켠 뒤 확인할 점검 목록

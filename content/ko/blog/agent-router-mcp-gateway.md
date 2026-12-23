@@ -365,5 +365,5 @@ agentgateway는 같은 자리에서 같은 trace-id에 자기 span-id를 붙여�
 [GitHub 저장소](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agent-router-study)에
 공개해 두었으니 참고하시기 바랍니다. 같은 재단의 다른 MCP 게이트웨이를 같은 틀로 먼저
 측정한 기록은
-[agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentgateway-study)에
+[agentgateway-study](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agentgateway-study)에
 있습니다. 다른 환경에서 재현해 보신 결과가 있다면 알려 주시면 좋겠습니다.

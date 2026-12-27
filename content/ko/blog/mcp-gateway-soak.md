@@ -169,4 +169,4 @@ v1.8.1에서는 파드를 삭제해 교체했을 때 교체하기 전에 연 세
 
 약 5.5시간마다 생긴 이 재시작은 몇십 분 동안의 부하 시험으로는 확인하기 어려웠을 것입니다. 그러니 게이트웨이의 부하 시험을 하실 때는 백엔드의 메모리 사용량과 재시작 횟수 그리고 클라이언트가 세션을 다시 여는지까지 함께 확인해 보시는 게 좋을 것 같습니다.
 
-구간별 수치와 재현용 스크립트는 [GitHub의 README](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/mcp-gateway-soak-benchmark/README_ko.md)에 정리해 두었으니 참고하시기 바랍니다.
+전체 수치와 재현용 스크립트는 [GitHub의 README](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/mcp-gateway-soak-benchmark/README_ko.md)에 정리해 두었으니 참고하시기 바랍니다.

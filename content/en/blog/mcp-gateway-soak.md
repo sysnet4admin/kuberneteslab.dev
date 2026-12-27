@@ -169,4 +169,4 @@ While I ran the gateways for three days and sent them MCP tool calls, I found no
 
 A load test of a few tens of minutes would probably have missed a restart that comes about every 5.5 hours. When you load test a gateway, I recommend also checking the backend's memory and restart count, and whether your client opens a new session.
 
-Detailed numbers for each slot and the scripts to reproduce the measurements are in the [README on GitHub](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/mcp-gateway-soak-benchmark/README.md).
+Detailed numbers and the scripts to reproduce the measurements are in the [README on GitHub](https://github.com/sysnet4admin/Research/blob/main/agentic-ai/mcp-gateway-soak-benchmark/README.md).

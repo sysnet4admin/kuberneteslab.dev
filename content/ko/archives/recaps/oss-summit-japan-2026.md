@@ -87,7 +87,7 @@ Choochotkaew 그리고 Antonia von den Driesch 님과도 인사를 나누고 함
 AGENTS.md 1개만 유지하시는 게 좋을 것 같습니다. 이 내용을 담은
 [슬라이드와 데모](https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan) 그리고
 [측정 결과](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)는 저장소에
-올려뒀습니다.
+올려뒀고 [발표 영상](https://youtu.be/eMD46xdpy8s)은 리눅스 재단 YouTube 채널에서 보실 수 있습니다.
 
 일본에서 하는 발표라서
 [MCPA(Model Context Protocol Associate) 용어 치트시트](https://github.com/sysnet4admin/lf-certifications/blob/main/mcpa/cheatsheet/mcpa-cheatsheet-ja.pdf)와

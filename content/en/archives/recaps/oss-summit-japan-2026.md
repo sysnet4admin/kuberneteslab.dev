@@ -91,7 +91,8 @@ single AGENTS.md. The
 [slides and demos](https://github.com/sysnet4admin/talks/tree/main/OSSummit/2026-Japan)
 and the
 [measurements](https://github.com/sysnet4admin/Research/tree/main/agentic-ai/agents-md-migration)
-are public.
+are public, and the [recording](https://youtu.be/eMD46xdpy8s) is on the Linux Foundation's YouTube
+channel.
 
 Since the talk was in Japan, I printed two handouts in Japanese, 100 copies of each, and
 left them on the seats: an

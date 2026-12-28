@@ -182,7 +182,7 @@ If you do switch snapshotters, it is worth checking the following 4 things in ad
 
 **Third, memory-related settings for each snapshotter.** If you use zfs, set the ARC cap with `zfs_arc_max` before creating the zfs pool. With devmapper, you have to tune the thin-pool data block and the thin device read_ahead together to choose whether read time or available memory comes first.
 
-**Fourth, erofs setting combinations.** Enabling the tar index (`enable_tar_index`) only made unpack longer than the default configuration, and nothing improved on the measured metrics. The pre-converted cache cut pull time to 0.1 to 0.44 seconds, but building the cache took 5 to 9x the unpack time, it needed 75GB of cache disk, and it could not be used together with `set_immutable` or fs-verity. Given these results, it seems best to keep erofs at its default configuration and consider the pre-converted cache only when you can afford the time to build the cache and 75GB of disk.
+**Fourth, erofs setting combinations.** Enabling the tar index (`enable_tar_index`) only made unpack longer than the default configuration, and nothing improved on the measured metrics. The pre-converted cache cut pull time to 0.1 to 0.44 seconds, but building the cache took 5 to 9x the unpack time, it needed 80GB of cache disk, and it could not be used together with `set_immutable` or fs-verity. Given these results, it seems best to keep erofs at its default configuration and consider the pre-converted cache only when you can afford the time to build the cache and 80GB of disk.
 
 ## Caveats when reading the numbers
 

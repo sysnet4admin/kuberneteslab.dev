@@ -123,7 +123,7 @@ devmapper는 capacityBytes가 thin-pool이 아니라 작업 디스크의 용량(
 
 ## containerd 2.5 출시 전 개발 버전(main)에서는 erofs 언팩 시간이 달라졌습니다
 
-containerd 2.5(2027년 1월 6일 예정)부터는 erofs 레이어를 만드는 기본 방법이 mkfs.erofs에서 containerd 안의 **Go 변환기**(go-erofs)로 바뀝니다(containerd #13589). 2.4.1에서 vLLM의 erofs 언팩이 길었던 원인은 뒤의 "왜 이런 결과가 나올까요?"에서 살펴볼 것처럼 mkfs.erofs에 있었습니다. 그래서 이 지연이 사라지는지 먼저 확인하려고 2.5 출시 전의 개발 브랜치인 main으로 erofs만 다시 측정했습니다. 사용한 커밋은 9f3f084b43b2(2026년 12월 1일)이고 측정은 12월 2일 밤에 조건마다 5회씩 반복했습니다. 조건은 공식 2.4.1, 기존 설정을 그대로 둔 main(`mkfs_options`가 있어 mkfs.erofs를 사용, 이하 main + mkfs.erofs) 그리고 `mkfs_options`를 뺀 main의 기본값(Go 변환기)입니다.
+containerd 2.5(2026년 12월 기준으로 2027년 1월 6일 예정)부터는 erofs 레이어를 만드는 기본 방법이 mkfs.erofs에서 containerd 안의 **Go 변환기**(go-erofs)로 바뀝니다(containerd #13589). 2.4.1에서 vLLM의 erofs 언팩이 길었던 원인은 뒤의 "왜 이런 결과가 나올까요?"에서 살펴볼 것처럼 mkfs.erofs에 있었습니다. 그래서 이 지연이 사라지는지 먼저 확인하려고 2.5 출시 전의 개발 브랜치인 main으로 erofs만 다시 측정했습니다. 사용한 커밋은 9f3f084b43b2(2026년 12월 1일)이고 측정은 12월 2일 밤에 조건마다 5회씩 반복했습니다. 조건은 공식 2.4.1, 기존 설정을 그대로 둔 main(`mkfs_options`가 있어 mkfs.erofs를 사용, 이하 main + mkfs.erofs) 그리고 `mkfs_options`를 뺀 main의 기본값(Go 변환기)입니다.
 
 ![erofs 언팩 시간: containerd 2.4.1과 출시 전 main](/images/snapshotter-goconv-ko.svg "erofs 언팩 시간(containerd 2.4.1과 출시 전 main)")
 

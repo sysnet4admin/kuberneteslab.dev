@@ -129,7 +129,7 @@ containerd 2.5(2027년 1월 6일 예정)부터는 erofs 레이어를 만드는 �
 
 12월 2일 측정에서 main + mkfs.erofs는 언팩 시간과 containerd CPU 사용량이 2.4.1과 2% 안에서 같았습니다. 반면 Go 변환기에서는 main + mkfs.erofs보다 vLLM 언팩이 12% 짧아지고(114.5초에서 101.1초) containerd CPU 사용량이 34% 줄었습니다. 변환기만 따로 시험했을 때도 한 디렉터리에 항목 70,651개를 넣은 경우와 디렉터리 70개로 나눈 경우의 시간이 비슷했으므로 디렉터리에 몰린 항목 때문에 생기던 비용이 Go 변환기에서는 없어진 것으로 볼 수 있습니다.
 
-하지만 CUDA와 NeMo는 main + mkfs.erofs보다 언팩이 오히려 18% 길어졌습니다(12월 2일 측정, NeMo 120.5초에서 142.6초). containerd CPU 사용량은 같거나 줄었는데 시간만 늘어났고 그 원인은 확인하지 못했습니다. main은 정식 버전이 아니어서 2.5.0에서는 결과가 달라질 수 있고 overlayfs는 같은 날 측정하지 않았기 때문에 이 절의 비율은 모두 erofs 조건끼리 비교한 값입니다. 2.5.0으로 다시 측정하게 되면 저장소의 내용을 바꾸겠습니다.
+하지만 CUDA와 NeMo는 main + mkfs.erofs보다 언팩이 오히려 18% 길어졌습니다(12월 2일 측정, NeMo 120.5초에서 142.6초). containerd CPU 사용량은 같거나 줄었는데 시간만 늘어났고 그 원인은 확인하지 못했습니다. main은 정식 버전이 아니어서 2.5.0에서는 결과가 달라질 수 있고 overlayfs는 같은 날 측정하지 않았기 때문에 위의 비율은 모두 erofs 조건끼리 비교한 값입니다. 그 뒤 12월 4\~5일에는 Go 변환기와 2.4.1의 overlayfs를 같은 밤에 측정했는데, gzip 이미지에서 Go 변환기를 사용한 erofs의 언팩이 overlayfs보다 4\~16% 길었습니다([저장소 README](https://github.com/sysnet4admin/Research/blob/main/cloud-native/snapshotter-benchmark/README_ko.md)의 "zstd 레이어와 병렬 언팩" 절에 표가 있습니다). 2.5.0으로 다시 측정하게 되면 저장소의 내용을 바꾸겠습니다.
 
 추가로 main에서도 `mkfs_options`를 지정하거나 `use_mkfs`를 활성화하면 Go 변환기 대신 mkfs.erofs를 사용한다는 점도 주의하셔야 합니다. containerd 문서에 재현 빌드용으로 적혀 있는 `-T0 --mkfs-time`을 지정한 설정도 여기에 해당하므로, 2.5로 올린 뒤에도 erofs의 언팩 시간이 그대로라면 `mkfs_options`가 남아 있는지부터 확인해 보시면 됩니다.
 

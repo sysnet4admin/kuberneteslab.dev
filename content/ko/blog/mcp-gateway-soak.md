@@ -100,7 +100,7 @@ MCP 서버가 멈춘 동안 새로 연 세션은 다른 방식으로 실패하�
 
 ![도구 호출 1건에 백엔드가 받는 요청](/images/mcp-soak-stateless-ko.svg "도구 호출 1건에 백엔드가 받는 요청(2025-06-18 스펙의 클라이언트)")
 
-이 구분이 문서에서 잘 보이도록 `sessionRouting`이 2026-07-28 프로토콜과 별개라는 안내문을 추가하는 [PR](https://github.com/agentgateway/website/pull/1860)을 agentgateway 문서 저장소에 올렸고 이 글을 작성하는 시점에는 리뷰를 기다리고 있습니다.
+이 구분이 문서에서 잘 보이도록 `sessionRouting`이 2026-07-28 프로토콜과 별개라는 안내문을 추가하는 [PR](https://github.com/agentgateway/website/pull/1860)을 agentgateway 문서 저장소에 올렸고 지금은 병합되어 문서에 반영되었습니다.
 
 ## 발견 5. 기본 설정에서 agentgateway는 약 1ms, Agent Router는 약 18~20ms의 지연을 더했습니다
 

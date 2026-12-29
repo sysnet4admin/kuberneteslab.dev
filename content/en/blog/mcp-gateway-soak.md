@@ -100,7 +100,7 @@ The four requests are `initialize`, `notifications/initialized`, `tools/call`, a
 
 ![Requests the backend receives for one tool call](/images/mcp-soak-stateless-en.svg "Requests the backend receives for one tool call (2025-06-18 client)")
 
-To make this easier to see in the documentation, I opened a [PR](https://github.com/agentgateway/website/pull/1860) in the agentgateway website repository that adds a note saying `sessionRouting` is separate from the 2026-07-28 protocol. It is waiting for review as I write this.
+To make this easier to see in the documentation, I opened a [PR](https://github.com/agentgateway/website/pull/1860) in the agentgateway website repository that adds a note saying `sessionRouting` is separate from the 2026-07-28 protocol. It has since been merged, and the note is now in the documentation.
 
 ## Finding 5. With default settings, agentgateway added about 1 ms and Agent Router about 18 to 20 ms
 

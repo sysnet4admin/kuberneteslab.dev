@@ -177,9 +177,9 @@ re-measurement was still running. Its shuffle change goes in the same direction 
 endpoints in sorted order instead of shuffling them for the IPVS hashing schedulers (which select a server by
 source or destination address). When I checked a build with this PR on September 28, the profile at 2 minutes after
 churn showed no kube-router CPU, just as with the fixed binary, and the PR was merged into the default branch on
-October 11, 2026. As of this writing (October 19, 2026), however, no release includes the fix yet. So if you are
-considering all-features mode on a cluster with frequent pod replacement, it is probably best to wait for that
-release.
+October 11, 2026. The fix is included in v2.12.0, released on November 2, 2026. So if you are
+considering all-features mode on a cluster with frequent pod replacement, it is probably best to use v2.12.0 or
+later. I have not measured v2.12.0 itself, though.
 
 ## Finding 4: for Calico, both the install method and the dataplane change memory substantially
 

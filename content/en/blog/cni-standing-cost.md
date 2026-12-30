@@ -161,7 +161,7 @@ service proxy builds an endpoint list it shuffles the order at random, and while
 cryptographic random function `crypto/rand.Int` once per endpoint, with a system call on each call. During churn
 this call took more than half of the CPU that kube-router uses. A shuffle does not need cryptographic randomness,
 so I built a fixed binary that changes only this call to `math/rand/v2`, and the CPU that did not come back down
-after churn went away. After confirming that the same behavior appears on the latest release (2.11.1) and the
+after churn went away. After confirming that the same behavior appears on what was then the latest release (2.11.1) and on the
 development branch and that this change resolves it, I reported it upstream as
 [#2165](https://github.com/cloudnativelabs/kube-router/issues/2165).
 

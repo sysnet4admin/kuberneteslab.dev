@@ -41,9 +41,10 @@ https://github.com/sysnet4admin/Research/tree/main/agentic-ai/mcp-migration
   default iptables mode.
 - Two servers to compare. The old-spec side is the official `server-everything`
   npm package pinned at `2026.7.4`, containerized locally. Note that its
-  `initialize` response reports `serverInfo.version` as `2.0.0`; the v2 port is
-  not merged upstream yet, so this is still the session-based server despite
-  that string.
+  `initialize` response reports `serverInfo.version` as `2.0.0`, but this release
+  predates the move to the v2 SDK, so it is the session-based server despite that
+  string. The npm package has also supported the new spec since `2.0.0` (October 19),
+  so pin `2026.7.4` when you follow along.
 - The new-spec side is a port onto the Python SDK `mcp` 2.0.0.
 - Python 3.11 or newer with `httpx` on your workstation, to drive load from
   outside the cluster.

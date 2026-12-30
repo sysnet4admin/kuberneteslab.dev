@@ -255,7 +255,7 @@ Rate Limiting은 **Gateway API 표준 스펙에 포함되어 있지 않습니다
 | **Envoy Gateway** | **네이티브** | [`BackendTrafficPolicy`](https://gateway.envoyproxy.io/docs/tasks/traffic/backend-traffic-policy/rate-limit/) | Gateway API 스타일 선언적 설정, 가장 직관적 |
 | NGINX Gateway Fabric | 제한적 | [`SnippetsFilter`](https://docs.nginx.com/nginx-gateway-fabric/traffic-management/snippets/) | 로우레벨 NGINX 설정 주입 방식 |
 | Istio Gateway | 제한적 | [`EnvoyFilter`](https://istio.io/latest/docs/tasks/policy-enforcement/rate-limit/) | 로우레벨 Envoy 설정 주입 방식 |
-| Cilium Gateway | **미지원** | N/A | [Issue #33500](https://github.com/cilium/cilium/issues/33500) 진행 중 |
+| Cilium Gateway | **미지원** | N/A | 기능 요청 [Issue #33500](https://github.com/cilium/cilium/issues/33500)은 2024년 9월에 진행 없이 닫힘 |
 
 **API 트래픽 제어가 중요하다면 Envoy Gateway의 `BackendTrafficPolicy`가 가장 Gateway API 친화적인 방식입니다.** NGINX와 Istio는 CRD를 통해 구성 가능하지만 전용 Rate Limiting API가 아닌 로우레벨 설정 주입 방식이라 복잡도가 높습니다.
 

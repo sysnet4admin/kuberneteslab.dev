@@ -39,8 +39,9 @@ Vaswani가 신 스펙과 `sessionAffinity: None` 서비스를 짝지어 보여 �
   올렸고 Calico와 MetalLB를 씁니다. kube-proxy는 기본값인 iptables 모드입니다.
 - 비교할 서버 2대. 구 스펙 쪽은 공식 `server-everything` npm 패키지의
   `2026.7.4`를 로컬에서 컨테이너로 만든 것입니다. 이 서버의 `initialize` 응답이
-  `serverInfo.version`을 `2.0.0`으로 보고하는데, v2 포팅이 아직 업스트림에
-  병합되지 않아서 그 문자열과 달리 여전히 세션 기반 서버입니다.
+  `serverInfo.version`을 `2.0.0`으로 보고하지만 v2 SDK로 옮기기 전의 버전이라서
+  그 문자열과 달리 세션 기반 서버입니다. npm 패키지는 10월 19일에 나온 `2.0.0`부터
+  신 스펙도 지원하므로 이 글을 따라 하실 때는 `2026.7.4`로 지정하시기 바랍니다.
 - 신 스펙 쪽은 Python SDK `mcp` 2.0.0으로 포팅한 서버입니다.
 - 부하를 클러스터 밖에서 주기 위해 작업용 컴퓨터에 Python 3.11 이상과 `httpx`가
   필요합니다.

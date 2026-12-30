@@ -147,13 +147,14 @@ Looking into the background, the fact that agentgateway's authorization context
 carries identity only is itself intended. The policy applies to tools/list and
 tools/call alike, and at list time there can be no arguments; a maintainer has
 filed the discussion, with a proposed improvement, upstream as #2069. The
-architecture document states this limitation, but the schema documentation
-that users actually read makes no distinction between stages, so I reported
-the gap as #3092, and a community PR (Pull Request), #3127, that adds a warning
-to that documentation is under review. The maintainers' view, though, is that
-writing the limitation into the documentation is the right fix rather than a
-warning tailored to one issue, so a resolution in the form of a warning looks
-unlikely. I reproduced the behavior first measured on v1.4.1 unchanged on the
+architecture document stated this limitation at the time, but the field table in the schema
+documentation does not say which fields are available at authorization time, so
+I reported the gap as #3092. A community PR (Pull Request), #3127, was also opened
+to add a warning, but the maintainers' view was that writing the limitation into
+the documentation is the right fix rather than a warning tailored to one issue,
+and the PR was closed without being merged on September 10. The
+[MCP authorization page](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/authorization/mcp-authz/#tool-arguments-are-not-available-during-authorization)
+of the official docs covers both the limitation and other ways to control calls by argument. I reproduced the behavior first measured on v1.4.1 unchanged on the
 v1.5.0 release and left the result as a comment on the same issue.
 
 One more related change landed as I was writing this. PR #3301, merged to main

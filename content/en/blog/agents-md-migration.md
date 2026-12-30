@@ -14,6 +14,10 @@ cover:
     hidden: true
 ---
 
+{{< note title="[Update] December 31, 2026" >}}
+I wrote this post in July 2026, when Claude Code could not read `AGENTS.md` directly. Since Claude Code 2.1.277, released in September 2026, it can. The workarounds in this post are therefore no longer always necessary, but there are cases where keeping them is the safer choice, so please check the [follow-up post](https://kuberneteslab.dev/en/blog/agents-md-native/) before you migrate. The measurements in the body are left as they were.
+{{< /note >}}
+
 ## The context files keep multiplying
 
 If your team uses AI coding agents, your repository root probably collects files like these: a `CLAUDE.md` for Claude Code, a rules file for Cursor, instructions for Copilot. The content is nearly identical: build commands, test procedures, boundaries the agent must not cross. Every new tool means copying the same content under another filename, and fixing one copy means forgetting another.

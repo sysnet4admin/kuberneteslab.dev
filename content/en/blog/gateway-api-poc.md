@@ -255,7 +255,7 @@ Rate limiting is **not included in the Gateway API standard spec.** Each impleme
 | **Envoy Gateway** | **Native** | [`BackendTrafficPolicy`](https://gateway.envoyproxy.io/docs/tasks/traffic/backend-traffic-policy/rate-limit/) | Declarative Gateway API-style config, most intuitive |
 | NGINX Gateway Fabric | Limited | [`SnippetsFilter`](https://docs.nginx.com/nginx-gateway-fabric/traffic-management/snippets/) | Low-level NGINX config injection |
 | Istio Gateway | Limited | [`EnvoyFilter`](https://istio.io/latest/docs/tasks/policy-enforcement/rate-limit/) | Low-level Envoy config injection |
-| Cilium Gateway | **Not supported** | N/A | [Issue #33500](https://github.com/cilium/cilium/issues/33500) in progress |
+| Cilium Gateway | **Not supported** | N/A | Feature request [Issue #33500](https://github.com/cilium/cilium/issues/33500) was closed without progress in September 2024 |
 
 **Envoy Gateway is the only implementation with native declarative Rate Limiting via `BackendTrafficPolicy`.** NGINX and Istio can achieve it through low-level config injection, but this is not a dedicated Rate Limiting API and adds complexity. Cilium currently does not support HTTP Rate Limiting.
 

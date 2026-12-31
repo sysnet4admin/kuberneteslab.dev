@@ -491,8 +491,9 @@ enough for the gateway to find the backing Service.
 Through the gateway, the old-spec server ran scale-out at four replicas with
 zero session losses, and pod replacement ended with 20 failures across five
 runs, 4 per run; the same-day direct-path control lost 1,255 across three
-runs, 418 per run. The gateway terminates the session and re-pins it to a surviving pod,
-so the client never meets the pod that died. (Absolute throughput between the
+runs, 418 per run. The gateway pins a session to the pod it first connected to. Only
+the sessions whose pod is gone fail, and when the client opens a new session it lands on
+a live pod. The gateway does not move an existing session to another pod. (Absolute throughput between the
 two paths is not comparable, because the gateway consumes worker CPU and the
 scale-out cells ran one server at a time; the pod-replacement comparison ran
 back to back under identical conditions.)
@@ -502,7 +503,11 @@ re-initializes on 5xx: behind the gateway a lost session surfaces as a 5xx
 rather than the direct path's 400, and my harness originally did not recover
 from 5xx, which made the gateway look dramatically worse until I found the
 bug and remeasured. Check what your client does with a 5xx before you trust
-any gateway benchmark, including this one. Second, the session-keeping burden
+any gateway benchmark, including this one. Since v1.9.0, released on
+December 30, 2026, agentgateway answers a lost session with the 404 the spec
+defines instead of a 5xx. With a client that opens a new session on 404,
+v1.8.1 recovered from none of eight pod replacements and v1.9.0 from all eight
+([the MCP gateway load test](/en/blog/mcp-gateway-soak/)). Second, the session-keeping burden
 did not disappear; it moved into the gateway, which makes the gateway's own
 failure and replacement the next thing you think about. I did not kill the
 gateway in this study. The new spec posts the same numbers with neither

@@ -62,7 +62,6 @@
 <line x1="891.0" y1="470.0" x2="711.0" y2="470.0" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr-red)"/>
 <text x="800.0" y="462.0" font-size="12.5" fill="#c0392b" text-anchor="middle" font-weight="bold">성공으로 처리</text>
 <rect x="635.0" y="500.0" width="515.0" height="58.0" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="651.0" y="524.0" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold">포트가 이미 사용 중이라고 판단해 vagrant up이 실패</text>
-<text x="651.0" y="544.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" font-family="Menlo, monospace">Vagrant cannot forward the specified ports on this VM</text>
+<text x="651.0" y="524.0" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold">포트가 이미 사용 중이라고 판단</text><text x="651.0" y="544.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal">SSH 포트만 포워딩하면 번호만 바뀌고 다른 포트도 있으면 vagrant up이 실패</text>
 <text x="600.0" y="606.0" font-size="11.5" fill="#7b8ca5" text-anchor="middle" font-weight="normal">Ruby는 3.4.11부터 기다린 뒤 SO_ERROR를 먼저 읽도록 수정했지만 베이그런트 2.4.9에 포함된 Ruby는 3.3.8입니다</text>
 </svg>

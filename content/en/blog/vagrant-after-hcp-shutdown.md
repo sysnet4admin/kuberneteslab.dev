@@ -4,7 +4,7 @@ date: 2026-11-05T08:20:00+09:00
 draft: false
 tags: ["vagrant", "hcp-vagrant", "hashicorp", "virtualbox", "ruby", "macos", "license", "lima"]
 categories: ["Tools"]
-description: "HCP Vagrant (formerly Vagrant Cloud) shuts down on December 31, 2026, more than five months earlier than first announced. The Vagrant CLI stays, but there has been no release for over 14 months since 2.4.9, and the bug that makes vagrant up fail on macOS 26.7 and later is still open. This post covers the current state of Vagrant, including the switch of the main branch back to MIT on November 2, and what to watch next."
+description: "HCP Vagrant (formerly Vagrant Cloud) shuts down on December 31, 2026, more than five months earlier than first announced. The Vagrant CLI stays, but there has been no release for over 14 months since 2.4.9, and the bug that can make vagrant up fail on macOS 26.7 and later is still open. This post covers the current state of Vagrant, including the switch of the main branch back to MIT on November 2, and what to watch next."
 summary: "The Vagrant Cloud shutdown schedule, how the community reacted, the state of Vagrant after more than 14 months without a release, the macOS port forwarding bug, the return to the MIT license, and the tools you can use instead of Vagrant."
 ShowToc: true
 TocOpen: true
@@ -16,11 +16,23 @@ cover:
 
 **HCP Vagrant** shuts down on December 31, 2026. HCP Vagrant is the public service that Vagrant, HashiCorp's virtual machine (VM) management tool, downloads **boxes** from, and a box is the image file Vagrant uses to create a VM. It was called Vagrant Cloud until it became part of HCP (HashiCorp Cloud Platform) in 2024, so many people probably still know it by that name. When you write only a name in a Vagrantfile, such as `config.vm.box = "sysnet4admin/Ubuntu-k8s"`, Vagrant can fetch the box because it looks that name up on HCP Vagrant.
 
-I publish seven boxes for Kubernetes and Ansible labs under the sysnet4admin account, so I looked into the shutdown while moving those boxes. Along the way it turned out that HCP Vagrant was not the only problem: Vagrant itself has had no new release since August 2025, and upgrading to macOS 26.7 or later makes `vagrant up` fail. I could hardly find anything in Korean that put this together, so I wrote it up in two posts for anyone who has been using Vagrant or is deciding whether to keep using it.
+I publish seven boxes for Kubernetes and Ansible labs under the sysnet4admin account, so I looked into the shutdown while moving those boxes. Along the way it turned out that HCP Vagrant was not the only problem: Vagrant itself has had no new release since August 2025, and upgrading to macOS 26.7 or later can make `vagrant up` fail. I could hardly find anything in Korean that put this together, so I wrote it up in two posts for anyone who has been using Vagrant or is deciding whether to keep using it.
 
 The short answer is that the Vagrant CLI stays after the shutdown and boxes you have already downloaded keep working, so you do not lose Vagrant right away. However, if a Vagrantfile only names a box, any environment that downloads that box for the first time after December 31 will fail. And because there has been no release since 2.4.9, it is unclear when problems caused by operating system changes, like the macOS port forwarding bug, will be fixed.
 
 This post looks at where Vagrant stands today and where it may go, and the next post covers where to move boxes. Everything here is as of November 3, 2026, and I checked the MIT release and the status of #13845 again on November 5, before publishing.
+
+{{< note title="[Update] December 31, 2026" >}}
+I have checked a few more things since this post went out, so I corrected the part of the body about the macOS port forwarding problem and put the rest here. Everything else in the body is as it was when I published it.
+
+First, the port forwarding problem, where Vagrant on macOS 26.7 and later treats even free ports as in use, is still not fixed. Besides #13842, which the body covers, another pull request with a fix, #13864, has been opened, but neither has been merged, and there has been no stable release since 2.4.9. When I tested it after upgrading my Mac to macOS 27.3, however, a Vagrantfile with no port forwarding of its own ran `vagrant up` to the end and only the SSH port number changed. So I corrected the passage that wrongly said most Vagrantfiles can fail, along with the figure that shows how Vagrant checks a port. I keep notes on this problem in [issue #48](https://github.com/sysnet4admin/_Book_k8sInfra/issues/48) (in Korean) in the code repository for my book.
+
+Separately, on macOS 27.3, when a VirtualBox VM is given a static IP, the host-only network that Vagrant creates does not start and the VM does not boot. The symptoms and the ways around it are in [issue #49](https://github.com/sysnet4admin/_Book_k8sInfra/issues/49) (in Korean) in the same repository.
+
+I also found out why HashiCorp changed the license of Vagrant's main branch back to MIT on November 2. The body says I could not find the reason, but a notice added to the [HCP Vagrant documentation](https://developer.hashicorp.com/hcp/docs/vagrant) on November 16 says the Vagrant CLI "has been open-sourced under the MIT license to allow the community to continue to use and improve Vagrant." The license of 2.4.9, which is already out, has not changed.
+
+Finally, I wrote a tool for building Kubernetes labs, [k8slab](https://github.com/sysnet4admin/k8slab/blob/main/README.en.md), and released it in December. It builds a 4-node Kubernetes cluster on VirtualBox with one command and without Vagrant, and from version 0.2.3 on, neither the port forwarding problem nor the host-only network problem above occurs on macOS 27.3. If you are building a new Kubernetes lab on VMs, I suggest trying it first. It only works with the Ubuntu box I publish, though, and only runs on Windows and macOS hosts, so it cannot replace everything Vagrant does.
+{{< /note >}}
 
 ## A shutdown schedule moved up by more than five months
 
@@ -84,9 +96,9 @@ The Ansible provisioner (the feature that applies configuration automatically af
 
 Nor could I find an open source fork that carries Vagrant on in HashiCorp's place. Of the 4,526 forks on GitHub that I checked, the most starred has 14 stars, and Vagrunt, which was announced on Hacker News right after the BSL change in 2023, now returns 404.
 
-## vagrant up fails on macOS 26.7 and later
+## vagrant up can fail on macOS 26.7 and later
 
-If you use macOS, there is also a problem that can affect you right now. According to issue #13845, opened on September 17, on macOS 26.7 and later Vagrant treats every host port as already in use, so `vagrant up` fails with "Vagrant cannot forward the specified ports on this VM". Even a Vagrantfile with no port forwarding of its own gets one port forwarded for SSH by default when it uses VirtualBox, so on an affected Mac most Vagrantfiles that use VirtualBox can fail at the same step. I have not reproduced this on an affected Mac myself.
+If you use macOS, there is also a problem that can affect you right now. According to issue #13845, opened on September 17, on macOS 26.7 and later Vagrant treats every host port as already in use, so `vagrant up` fails with "Vagrant cannot forward the specified ports on this VM". Not every Vagrantfile fails, though. It depends on whether any port other than SSH is forwarded. I tested this with a single VM on macOS 27.3 with Vagrant 2.4.9 and VirtualBox 7.2.24, and a Vagrantfile with no port forwarding of its own ran to the end. That is because the SSH port Vagrant forwards by default has `auto_correct` set, which moves a port to another number when it is in use, but in exchange its number changed from 2222 to 2250. `vagrant ssh` connects on the new number, while another SSH client set to a fixed number such as 2222 does not connect. A Vagrantfile that also forwards guest port 80 to host port 8080, on the other hand, failed with the error above. Setting `auto_correct` on that port did not help either: no number was left for the SSH port, and it failed with a different error.
 
 The comments on the issue suggest the scope may be wider than first reported. One reports the same failure on an Intel Mac with VirtualBox 7.2.20 (macOS 26.7.1), and one comment says it started after upgrading to macOS 15.8.1 (Sequoia).
 
@@ -104,7 +116,7 @@ You can check whether your Mac is affected by having the Ruby bundled with Vagra
 /opt/vagrant/embedded/bin/ruby -e 'require "socket"; s=TCPServer.new("127.0.0.1",0); p=s.addr[1]; s.close; begin; Socket.tcp("127.0.0.1",p,connect_timeout:0.1); puts "AFFECTED"; rescue => e; puts "OK: #{e.class}"; end'
 ```
 
-On my Mac (macOS 26.0.1) it printed `OK: Errno::ECONNREFUSED`, so it is not affected. On an affected system the refusal does not come back as an error, so I would expect `AFFECTED`, but I have not run it on one. If you are affected, a comment on the issue shows a workaround that overrides `is_port_open?` in `~/.vagrant.d/Vagrantfile`, and several people said it worked for them. It is not an official fix, so I suggest reading the issue comments before you apply it.
+On my Mac it printed `OK: Errno::ECONNREFUSED` on macOS 26.0.1, so it was not affected, but after I upgraded the same Mac to macOS 27.3 it printed `AFFECTED`. If you are affected, a comment on the issue shows a workaround that overrides `is_port_open?` in `~/.vagrant.d/Vagrantfile`, and several people said it worked for them. It is not an official fix, so I suggest reading the issue comments before you apply it.
 
 ## The main branch back on the MIT license
 

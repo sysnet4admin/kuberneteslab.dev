@@ -74,11 +74,12 @@ What happens to sessions that were already open when the MCP server restarts? In
 | Path | Out-of-memory restart | Pod replacement |
 |---|---|---|
 | Direct calls | recovered 8 of 8 times (5.0 s) | recovered 8 of 8 times (7.5 s) |
-| agentgateway (Stateful, default) | recovered 8 of 8 times (4.4 s) | did not recover, 0 of 8 (500) |
-| agentgateway (Stateless) | recovered 8 of 8 times (3.9 s) | recovered 8 of 8 times (4.3 s) |
+| agentgateway v1.8.1 (Stateful, default) | recovered 8 of 8 times (4.4 s) | did not recover, 0 of 8 (500) |
+| agentgateway v1.9.0 (Stateful, default) | recovered 8 of 8 times (3.9 s) | recovered 8 of 8 times (4.8 s) |
+| agentgateway v1.8.1 (Stateless) | recovered 8 of 8 times (3.9 s) | recovered 8 of 8 times (4.3 s) |
 | Agent Router | did not recover, 0 of 8 (500) | did not recover, 0 of 8 (500) |
 
-The time in parentheses is the median from the restart command to the first success after the last failure. Each path waits for connections in its own way, so these times do not compare recovery speed. In every case that did not recover, the gateway returned 500 instead of 404. Sessions opened after the server was ready again succeeded on all four paths within 11 seconds of the restart. In other words, where the gateway returned 500, sessions opened before the restart kept failing for the roughly 50 seconds I watched, even though the MCP server was running again.
+The time in parentheses is the median from the restart command to the first success after the last failure. Each path waits for connections in its own way, so these times do not compare recovery speed. agentgateway v1.9.0 came out on December 30, after I published this post, so I measured it in the same way on December 31 and added its row. In every case that did not recover, the gateway returned 500 instead of 404. Sessions opened after the server was ready again succeeded on all four paths within 11 seconds of the restart, with v1.9.0 as well. In other words, where the gateway returned 500, sessions opened before the restart kept failing for the roughly 50 seconds I watched, even though the MCP server was running again.
 
 ![What a client does after 404 and after 500](/images/mcp-soak-recovery-en.svg "What a client does after 404 and after 500 for an ended session")
 
@@ -125,7 +126,7 @@ The backend's memory grew because the SDK defect and the gateway setting came to
 
 Clients that received 500 did not recover because the specification tells them to open a new session after a 404 and says nothing about what to do after a 500. The 404 rule is the same in the 2025-03-26, 2025-06-18, and 2025-11-25 specifications. When a gateway in the middle returns 500, a client that follows the specification cannot tell that the session has ended, so it keeps sending requests on the same session.
 
-The two gateways return 500 for different reasons. The agentgateway default ties a session to the address of the pod it first connected to, and v1.8.1 returns 500 when that address is gone. That is why it recovered after an out-of-memory restart, where the address stays the same, and did not recover after a pod replacement, where it changes. This has already been changed to return 404 ([#4710](https://github.com/agentgateway/agentgateway/pull/4710)) and is included from the pre-release v1.9.0-alpha.1, which I did not measure. Stateless mode keeps no backend session, so an ended session does not affect it, and it recovered after both kinds of restart. The behavior that made memory grow quickly in finding 2 helped recovery here.
+The two gateways return 500 for different reasons. The agentgateway default ties a session to the address of the pod it first connected to, and v1.8.1 returns 500 when that address is gone. That is why it recovered after an out-of-memory restart, where the address stays the same, and did not recover after a pod replacement, where it changes. v1.9.0 returns 404 instead ([#4710](https://github.com/agentgateway/agentgateway/pull/4710)), and when I measured again, all eight pod replacements recovered. Stateless mode keeps no backend session, so an ended session does not affect it, and it recovered after both kinds of restart. The behavior that made memory grow quickly in finding 2 helped recovery here.
 
 Agent Router puts the 404 from the MCP server into the body of a 500 response. To see whether changing this would let sessions recover, I modified the latest development version to pass the 404 through and tried three restarts locally. Before the change, sessions recovered in none of the three. After the change, they recovered in all three. On December 23 I opened an [issue](https://github.com/theagentrouter/agent-router/issues/3335) with this result, asking whether I can send a PR.
 
@@ -149,9 +150,9 @@ You do not need to switch to Stateless mode to accept 2026-07-28 clients. With t
 
 Some real MCP clients do not open a new session even after a 404. The specification does not cover 500, so clients may differ. As finding 3 showed, Agent Router can also return 403. Since 403 is also used to refuse permission, limit the number of retries if you make the client open a new session after a 403.
 
-**5. If you use the agentgateway default, test before you replace MCP server pods.**
+**5. If you use the agentgateway default, check that you run v1.9.0 or later.**
 
-With v1.8.1, when I deleted a pod to replace it, requests on sessions opened before the replacement failed with 500 for the roughly 50 seconds I watched. I did not measure a rolling update, which prepares the new pod first.
+With v1.8.1, when I deleted a pod to replace it, requests on sessions opened before the replacement failed with 500 for the roughly 50 seconds I watched. With v1.9.0, all eight replacements recovered. A client that does not open a new session after a 404 still did not recover with v1.9.0, so check item 4 as well. I did not measure a rolling update, which prepares the new pod first, or the latency and memory of v1.9.0.
 
 **6. Check the seed before you lower Agent Router's iteration count.**
 
